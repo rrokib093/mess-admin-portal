@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মেস ও বাজার হিসাব পোর্টাল (অ্যাডমিন কন্ট্রোল)</title>
+<style>
+:root{
+  --green:#1f6f4a;
+  --green-dark:#175639;
+  --blue:#1e3a8a;
+  --blue-light:#eff6ff;
+  --bg:#f4f6f4;
+  --card:#ffffff;
+  --ink:#1f2937;
+  --muted:#5f6b64;
+  --border:#dce3dd;
+  --red:#b91c1c;
+  --red-bg:#fef2f2;
+  --amber:#92400e;
+  --amber-bg:#fffbeb;
+  --shadow:0 1px 4px rgba(15,23,42,0.06);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif;
+  line-height:1.45;
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:#0f172a;
+  color:#fff;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  box-shadow:0 2px 8px rgba(0,0,0,0.12);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-badge{
+  width:34px;height:34px;border-radius:9px;background:var(--green);
+  display:grid;place-items:center;font-weight:800;font-size:16px;flex:0 0 auto;
+}
+.brand-title{font-size:16px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:#cbd5e1;margin:0}
+.auth-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mode-pill{
+  font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+}
+.mode-view{background:#334155;color:#f1f5f9}
+.mode-admin{background:#16a34a;color:#fff}
+
+.container{width:min(1180px,calc(100% - 20px));margin:14px auto 36px}
+
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;
+  background:var(--card);padding:6px;border-radius:12px;border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.tab-btn{
+  flex:1 1 160px;padding:9px 12px;border:0;border-radius:8px;
+  background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;transition:background .15s,color .15s;
+}
+.tab-btn:hover{background:#eef2ef;color:var(--ink)}
+.tab-btn.active{background:var(--green);color:#fff}
+
+.view-banner{
+  background:var(--amber-bg);
+  border:1px solid #fde68a;
+  color:var(--amber);
+  border-radius:10px;
+  padding:9px 13px;
+  margin-bottom:12px;
+  font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.admin-banner{
+  background:#ecfdf5;
+  border:1px solid #a7f3d0;
+  color:#065f46;
+  border-radius:10px;
+  padding:9px 13px;
+  margin-bottom:12px;
+  font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:var(--shadow);
+}
+.panel h2{font-size:17px;margin:0 0 8px;color:var(--green)}
+.panel-sub{margin:0;color:var(--muted);font-size:13px}
+
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+.kpi{
+  background:#f8faf8;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:12px;
+}
+.kpi-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.kpi-value{font-size:22px;font-weight:800;color:var(--ink)}
+.kpi-value.green{color:var(--green)}
+.kpi-value.blue{color:var(--blue)}
+
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:4px}
+input[type="text"],input[type="number"],input[type="date"],input[type="month"],input[type="password"]{
+  font:inherit;width:100%;min-width:0;padding:8px 9px;
+  border:1px solid #cbd5cb;border-radius:7px;background:#fff;color:var(--ink);
+}
+input:focus{outline:2px solid #9ac8ad;border-color:var(--green)}
+input:disabled,input[readonly]{
+  background:#f3f4f6;color:#374151;border-color:#e5e7eb;cursor:not-allowed;
+}
+
+button{
+  font:inherit;padding:8px 13px;border:1px solid #cbd5cb;border-radius:8px;
+  background:#fff;color:var(--ink);cursor:pointer;font-size:13px;font-weight:650;
+  transition:opacity .15s,background .15s;
+}
+button:hover:not(:disabled){opacity:.92}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-blue{background:#1b5e91;color:#fff;border-color:#1b5e91}
+.btn-dark{background:#1e293b;color:#fff;border-color:#334155}
+.btn-light-dark{background:#334155;color:#fff;border-color:#475569}
+.btn-danger{background:var(--red-bg);color:var(--red);border-color:#fecaca}
+.btn-danger-solid{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-small{padding:5px 9px;font-size:12px}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.table-wrap{overflow:auto;width:100%}
+table{width:100%;border-collapse:collapse}
+
+/* Market Table */
+#marketTable{min-width:560px}
+#marketTable th{font-size:12px;color:var(--muted);text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
+#marketTable td{padding:6px 5px;border-top:1px solid #edf0ec;font-size:13px}
+#marketTable td input{padding:6px;font-size:13px}
+.num{width:34px;text-align:center}
+.total-cell{font-weight:700;white-space:nowrap}
+.summary-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.summary-row strong{color:var(--green);font-size:22px}
+.month-summary{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  background:#eef6f1;border:1px solid #c6e0cf;padding:10px 12px;border-radius:8px;margin-bottom:10px;
+}
+.month-summary strong{color:var(--green);font-size:20px}
+.history-table{min-width:520px}
+.history-table th,.history-table td{padding:8px 6px;border-bottom:1px solid #edf0ec;text-align:left;font-size:13px}
+.history-table th{color:var(--muted);font-size:12px}
+
+/* Mess Table */
+.mess-toolbar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:10px;
+}
+.mess-toolbar input[type="text"]{width:210px;max-width:100%}
+.mess-toolbar input[type="month"]{width:165px;max-width:100%}
+.mess-stats{margin-left:auto;display:flex;gap:14px;font-size:13px;font-weight:700;flex-wrap:wrap}
+.mess-scroll{overflow:auto;max-height:66vh;border:1px solid var(--border);border-radius:10px;background:#fff}
+#mealTable{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px;table-layout:fixed}
+#mealTable th,#mealTable td{border:1px solid #cbd5e1;padding:2px 1px;text-align:center;vertical-align:middle}
+#mealTable thead th{position:sticky;top:0;background:var(--blue);color:#fff;z-index:3;padding:6px 2px;font-size:11.5px;border-color:#334155}
+#mealTable th.day-col,#mealTable td.day-col{width:28px;min-width:28px;max-width:28px;padding:2px 1px}
+#mealTable th.sticky-col-1,#mealTable td.sticky-col-1{position:sticky;left:0;background:#fff;z-index:2;min-width:26px;width:26px;max-width:26px;font-size:11px;padding:2px 1px}
+#mealTable th.sticky-col-2,#mealTable td.sticky-col-2{position:sticky;left:26px;background:#fff;z-index:2;min-width:138px;width:138px;max-width:148px;text-align:left;padding:2px 4px}
+#mealTable thead th.sticky-col-1,#mealTable thead th.sticky-col-2{background:var(--blue);z-index:4;text-align:center}
+#mealTable tfoot td{position:sticky;bottom:0;background:var(--blue-light);font-weight:700;z-index:2;padding:6px 1px;font-size:11px;border-color:#94a3b8}
+.name-input{width:100%;border:1px solid transparent;padding:3px 4px;font-size:12.5px;font-weight:600;border-radius:4px;background:transparent;color:var(--ink)}
+.meal-input{width:24px;height:26px;text-align:center;border:0;border-radius:3px;padding:0;font-size:12px;font-weight:600;background:transparent;color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+.meal-input::-webkit-outer-spin-button,.meal-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.meal-input:focus{outline:1.5px solid var(--blue);background:#fef9c3}
+.meal-input:disabled{background:transparent;color:#334155;border:0;padding:0}
+.name-input:disabled{background:transparent;color:#111827;border:0;padding:3px 4px}
+.row-total{font-weight:700;background:#f0fdf4;color:#166534;min-width:56px}
+
+/* Overview Table */
+.overview-table{min-width:500px}
+.overview-table th,.overview-table td{padding:8px 8px;border-bottom:1px solid #edf0ec;text-align:left;font-size:13px}
+.overview-table th{background:#f8faf8;color:var(--muted);font-size:12px}
+
+.hidden{display:none!important}
+.admin-only{display:none}
+body.is-admin .admin-only{display:inline-flex}
+body.is-admin .admin-only-block{display:block}
+.admin-only-block{display:none}
+
+/* Modal & Toast */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(15,23,42,0.52);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:1000;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(400px,100%);background:#fff;border-radius:14px;padding:18px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.22);border:1px solid var(--border);
+}
+.modal h3{margin:0 0 6px;font-size:17px}
+.modal p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.error-text{color:var(--red);font-size:12px;margin-top:6px;min-height:16px}
+.hint-note{font-size:12px;color:var(--muted);margin-top:6px}
+
+.toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:#0f172a;color:#fff;padding:10px 16px;border-radius:9px;
+  font-size:13px;z-index:1200;display:none;max-width:calc(100% - 24px);text-align:center;
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+@media(max-width:720px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta{grid-template-columns:1fr 1fr}
+  .mess-stats{margin-left:0;width:100%}
+}
+@media(max-width:600px){
+  .panel{padding:8px}
+  #mealTable th.sticky-col-1,#mealTable td.sticky-col-1{min-width:24px;width:24px;max-width:24px;font-size:10.5px;padding:2px 0}
+  #mealTable th.sticky-col-2,#mealTable td.sticky-col-2{left:24px;min-width:124px;width:124px;max-width:128px;padding:2px 3px}
+  #mealTable th.day-col,#mealTable td.day-col{width:27px;min-width:27px;max-width:27px;padding:2px 0}
+  .name-input{font-size:12px;padding:2px 3px}
+  .name-input:disabled{padding:2px 3px}
+  .meal-input{width:24px;height:25px;font-size:11.5px}
+}
+@media(max-width:520px){
+  .meta{grid-template-columns:1fr}
+  .topbar{padding:10px 12px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-badge">ম</div>
+    <div>
+      <p class="brand-title">মেস ও বাজার হিসাব পোর্টাল</p>
+      <p class="brand-sub">সবাই দেখবে · শুধু অ্যাডমিন পরিবর্তন করতে পারবে</p>
+    </div>
+  </div>
+  <div class="auth-bar">
+    <span id="modeBadge" class="mode-pill mode-view">🔒 ভিউ মোড (শুধু দেখা যাবে)</span>
+    <button id="loginOpenBtn" class="btn-primary btn-small">অ্যাডমিন লগইন</button>
+    <button id="logoutBtn" class="btn-light-dark btn-small hidden">লক করুন</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="viewBanner" class="view-banner">
+    <span><strong>ভিউ মোড চালু:</strong> এখন কেউ কিছু পরিবর্তন, যোগ বা মুছতে পারবে না। সব হিসাব দেখা, A4 ছবি ও CSV ডাউনলোড করা যাবে।</span>
+    <button id="bannerLoginBtn" class="btn-dark btn-small">অ্যাডমিন হিসেবে আনলক করুন</button>
+  </div>
+
+  <div id="adminBanner" class="admin-banner hidden">
+    <span><strong>অ্যাডমিন মোড চালু:</strong> এখন বাজার হিসাব, মিল হাজিরা ও সদস্য তালিকা এডিট, সেভ এবং ব্যাকআপ/রিস্টোর করতে পারবেন।</span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button id="exportBackupBtn" class="btn-primary btn-small">ডেটা ব্যাকআপ (JSON)</button>
+      <button id="importBackupBtn" class="btn-blue btn-small">ডেটা রিস্টোর</button>
+      <button id="changePinBtn" class="btn-dark btn-small">পাসওয়ার্ড / পিন পরিবর্তন</button>
+      <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="মূল মেনু">
+    <button class="tab-btn active" data-tab="overview">সারাংশ ও মিল রেট</button>
+    <button class="tab-btn" data-tab="market">বাজার হিসাব (৩০ দিন)</button>
+    <button class="tab-btn" data-tab="mess">মেস হাজিরা ও মিল</button>
+  </nav>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-panel">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+        <div>
+          <h2>মাসিক সারাংশ ও মিল রেট</h2>
+          <p class="panel-sub">বাজার হিসাব এবং মেস হাজিরা — দুইটির ডেটা একসাথে মিলিয়ে হিসাব।</p>
+        </div>
+        <div style="min-width:170px">
+          <label for="overviewMonth">মাস নির্বাচন</label>
+          <input type="month" id="overviewMonth">
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">মাসিক মোট বাজার খরচ</div>
+          <div class="kpi-value green" id="ovTotalCost">৳ ০</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">সর্বমোট মিল</div>
+          <div class="kpi-value blue" id="ovTotalMeals">০</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">মিল রেট (গড়)</div>
+          <div class="kpi-value" id="ovMealRate">৳ ০</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">সদস্য / সেভ করা বাজার দিন</div>
+          <div class="kpi-value" id="ovMetaCount">০ / ০</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>সদস্যভিত্তিক মিল ও আনুমানিক খরচ</h2>
+      <div class="table-wrap">
+        <table class="overview-table">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th>
+              <th>সদস্যের নাম</th>
+              <th>মোট মিল</th>
+              <th>আনুমানিক মিল খরচ (৳)</th>
+            </tr>
+          </thead>
+          <tbody id="overviewBody"></tbody>
+        </table>
+      </div>
+      <p class="hint-note">নোট: এই ফাইলটি আপনার আগের দুটি ফাইলের মতোই ব্রাউজারে সেভ থাকে। অন্য ফোনে ডেটা দেখাতে চাইলে অ্যাডমিন মোড থেকে "ডেটা ব্যাকআপ (JSON)" দিয়ে ফাইল পাঠান এবং অন্য ফোনে ইমপোর্ট করুন।</p>
+    </div>
+  </section>
+
+  <!-- TAB 2: MARKET -->
+  <section id="tab-market" class="tab-panel hidden">
+    <div id="marketPrintArea">
+      <div class="panel">
+        <h2 style="margin-bottom:4px">দৈনিক ও ৩০ দিনের বাজার হিসাব</h2>
+        <p class="panel-sub" style="margin-bottom:10px">তারিখ অনুযায়ী বাজারের পণ্য, পরিমাণ ও দাম। A4 ছবি ডাউনলোড সবার জন্য খোলা।</p>
+        <div class="meta">
+          <div><label for="entryDate">তারিখ</label><input id="entryDate" type="date"></div>
+          <div><label for="marketMonth">মাস ও বছর</label><input id="marketMonth" type="month"></div>
+          <div><label for="buyer">নাম / বাজারের বিবরণ</label><input id="buyer" type="text" placeholder="ঐচ্ছিক" class="editable-market"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="table-wrap">
+          <table id="marketTable">
+            <thead>
+              <tr>
+                <th>নং</th>
+                <th>পণ্যের নাম</th>
+                <th>পরিমাণ</th>
+                <th>একক দাম (৳)</th>
+                <th>মোট দাম (৳)</th>
+                <th class="noprint admin-only-cell"></th>
+              </tr>
+            </thead>
+            <tbody id="marketRows"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button class="btn-primary admin-only" id="addMarketRowBtn">＋ পণ্য যোগ করুন</button>
+          <button class="btn-blue admin-only" id="saveDayBtn">✓ এই দিনের হিসাব সেভ করুন</button>
+          <button class="admin-only" id="resetMarketRowsBtn">৫টি খালি ঘর করুন</button>
+          <button class="btn-primary" id="downloadA4Btn">A4 ছবি ডাউনলোড</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="summary-row">
+          <span>নির্বাচিত দিনের মোট বাজার খরচ</span>
+          <strong id="marketGrand">৳ ০</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <h2 style="margin:0">৩০ দিনের হিসাব (মাসিক রিপোর্ট)</h2>
+        <button class="btn-danger btn-small admin-only" id="clearAllMarketBtn">সব ইতিহাস মুছুন</button>
+      </div>
+      <div class="month-summary">
+        <div><span id="marketSummaryLabel">নির্বাচিত মাসের মোট খরচ</span> (<span id="savedDaysCount">০</span> দিন সেভ করা)</div>
+        <strong id="monthlyMarketTotal">৳ ০</strong>
+      </div>
+      <div class="table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>তারিখ</th>
+              <th>বিবরণ / নাম</th>
+              <th>মোট আইটেম</th>
+              <th>দিনের মোট (৳)</th>
+              <th>অ্যাকশন</th>
+            </tr>
+          </thead>
+          <tbody id="marketHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MESS -->
+  <section id="tab-mess" class="tab-panel hidden">
+    <div class="panel">
+      <h2>মেস হাজিরা ও মিল ট্র্যাকিং</h2>
+      <p class="panel-sub" style="margin-bottom:10px">৩০ দিনের মিল হিসাব। সবাই দেখতে ও CSV ডাউনলোড করতে পারবে; পরিবর্তন করতে অ্যাডমিন লগইন লাগবে।</p>
+      <div class="mess-toolbar">
+        <input type="text" id="newMemberName" placeholder="নতুন সদস্যের নাম..." class="admin-only">
+        <button class="btn-primary admin-only" id="addMemberBtn">+ নতুন সদস্য যোগ করুন</button>
+        <input type="month" id="messMonthPicker">
+        <button class="btn-primary" id="downloadMessA4Btn">A4 ছবি ডাউনলোড</button>
+        <button class="btn-blue" id="exportCsvBtn">CSV ডাউনলোড</button>
+        <button class="btn-danger admin-only" id="resetMessBtn">সব রিসেট</button>
+        <div class="mess-stats">
+          <span>মোট সদস্য: <strong id="totalMembers">0</strong></span>
+          <span>সর্বমোট মিল: <strong id="grandTotalMeals">0</strong></span>
+        </div>
+      </div>
+
+      <div class="mess-scroll">
+        <table id="mealTable">
+          <thead><tr id="messHeadRow"></tr></thead>
+          <tbody id="messBody"></tbody>
+          <tfoot><tr id="messFootRow"></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal">
+    <h3 id="loginTitle">অ্যাডমিন লগইন</h3>
+    <p>এডিট, সেভ, সদস্য যোগ/বাদ এবং ব্যাকআপ করার জন্য অ্যাডমিন পিন দিন।</p>
+    <label for="pinInput">অ্যাডমিন পাসওয়ার্ড / পিন</label>
+    <input type="password" id="pinInput" placeholder="পাসওয়ার্ড বা পিন লিখুন" autocomplete="off">
+    <div id="defaultPinHint" class="hint-note">প্রথমবার ডিফল্ট পিন: <strong>1234</strong> (লগইন করে বদলে নিন)।</div>
+    <div id="loginError" class="error-text"></div>
+    <div class="modal-actions">
+      <button id="cancelLoginBtn">বাতিল</button>
+      <button id="submitLoginBtn" class="btn-primary">আনলক করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change PIN Modal -->
+<div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+  <div class="modal">
+    <h3 id="pinModalTitle">অ্যাডমিন পাসওয়ার্ড / পিন পরিবর্তন</h3>
+    <p>নতুন পাসওয়ার্ড বা পিন কমপক্ষে ৪ অক্ষরের বা সংখ্যার হতে হবে।</p>
+    <label for="oldPinInput">বর্তমান পিন</label>
+    <input type="password" id="oldPinInput" autocomplete="off" style="margin-bottom:8px">
+    <label for="newPinInput">নতুন পিন</label>
+    <input type="password" id="newPinInput" autocomplete="off" style="margin-bottom:8px">
+    <label for="confirmPinInput">নতুন পিন আবার লিখুন</label>
+    <input type="password" id="confirmPinInput" autocomplete="off">
+    <div id="pinChangeError" class="error-text"></div>
+    <div class="modal-actions">
+      <button id="cancelPinBtn">বাতিল</button>
+      <button id="savePinBtn" class="btn-primary">পিন সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h3 id="confirmTitle">নিশ্চিত করুন</h3>
+    <p id="confirmMessage"></p>
+    <div class="modal-actions">
+      <button id="confirmCancelBtn">না</button>
+      <button id="confirmOkBtn" class="btn-danger-solid">হ্যাঁ, করুন</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+(function(){
+  const MARKET_KEY = "daily_market_30days_v1";
+  const MESS_KEY_PREFIX = "mess_meal_tracker_v2_";
+  const PIN_STORAGE_KEY = "mess_portal_admin_pin_v1";
+  const DEFAULT_PIN = "1234";
+  const DAYS = 30;
+  const DEFAULT_MEMBERS = 35;
+
+  let isAdmin = false;
+  let confirmCallback = null;
+
+  // --- Safe Storage ---
+  function safeGet(k){
+    try { return localStorage.getItem(k); } catch(e) { return null; }
+  }
+  function safeSet(k, v){
+    try { localStorage.setItem(k, v); return true; } catch(e) { return false; }
+  }
+  function safeRemove(k){
+    try { localStorage.removeItem(k); return true; } catch(e) { return false; }
+  }
+
+  // --- Helpers ---
+  function fmt(n){
+    return new Intl.NumberFormat("bn-BD",{maximumFractionDigits:2}).format(Number((n||0).toFixed(2)));
+  }
+  function escapeHtml(str){
+    return String(str ?? "").replace(/[&<>"']/g, s => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[s]));
+  }
+  function showToast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=>{ t.style.display = "none"; }, 2600);
+  }
+  function openConfirm(message, onOk){
+    document.getElementById("confirmMessage").textContent = message;
+    confirmCallback = onOk;
+    document.getElementById("confirmModal").classList.add("open");
+  }
+  function closeConfirm(){
+    document.getElementById("confirmModal").classList.remove("open");
+    confirmCallback = null;
+  }
+
+  // Simple hash so PIN isn't stored directly in plaintext in localStorage
+  function hashPin(str){
+    let h = 2166136261;
+    for(let i = 0; i < str.length; i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return "v1_" + (h >>> 0).toString(16);
+  }
+  function getStoredPinHash(){
+    return safeGet(PIN_STORAGE_KEY) || hashPin(DEFAULT_PIN);
+  }
+  function isUsingDefaultPin(){
+    return !safeGet(PIN_STORAGE_KEY);
+  }
+
+  function requireAdmin(){
+    if(!isAdmin){
+      showToast("এই কাজটি শুধু অ্যাডমিন করতে পারবে।");
+      return false;
+    }
+    return true;
+  }
+
+  function setAdminMode(active){
+    isAdmin = Boolean(active);
+    document.body.classList.toggle("is-admin", isAdmin);
+    const badge = document.getElementById("modeBadge");
+    const loginBtn = document.getElementById("loginOpenBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const viewBanner = document.getElementById("viewBanner");
+    const adminBanner = document.getElementById("adminBanner");
+
+    if(isAdmin){
+      badge.textContent = "✓ অ্যাডমিন মোড (এডিট চালু)";
+      badge.className = "mode-pill mode-admin";
+      loginBtn.classList.add("hidden");
+      logoutBtn.classList.remove("hidden");
+      viewBanner.classList.add("hidden");
+      adminBanner.classList.remove("hidden");
+    } else {
+      badge.textContent = "🔒 ভিউ মোড (শুধু দেখা যাবে)";
+      badge.className = "mode-pill mode-view";
+      loginBtn.classList.remove("hidden");
+      logoutBtn.classList.add("hidden");
+      viewBanner.classList.remove("hidden");
+      adminBanner.classList.add("hidden");
+    }
+
+    // Re-apply disabled states cleanly
+    loadDay(entryDateEl.value);
+    renderMarketHistory();
+    renderMessTable();
+    renderOverview();
+  }
+
+  // --- Tabs ---
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== "tab-" + target));
+      if(target === "overview") renderOverview();
+    });
+  });
+
+  // --- Login / PIN / Confirm Events ---
+  const loginModal = document.getElementById("loginModal");
+  const pinInput = document.getElementById("pinInput");
+  const loginError = document.getElementById("loginError");
+
+  function openLoginModal(){
+    loginError.textContent = "";
+    pinInput.value = "";
+    document.getElementById("defaultPinHint").classList.toggle("hidden", !isUsingDefaultPin());
+    loginModal.classList.add("open");
+    setTimeout(()=> pinInput.focus(), 50);
+  }
+  function closeLoginModal(){
+    loginModal.classList.remove("open");
+  }
+  function submitLogin(){
+    const val = pinInput.value.trim();
+    if(!val){ loginError.textContent = "পিন লিখুন।"; return; }
+    if(hashPin(val) === getStoredPinHash()){
+      closeLoginModal();
+      setAdminMode(true);
+      showToast("অ্যাডমিন মোড আনলক হয়েছে!");
+    } else {
+      loginError.textContent = "ভুল পিন! আবার চেষ্টা করুন।";
+    }
+  }
+  document.getElementById("loginOpenBtn").addEventListener("click", openLoginModal);
+  document.getElementById("bannerLoginBtn").addEventListener("click", openLoginModal);
+  document.getElementById("cancelLoginBtn").addEventListener("click", closeLoginModal);
+  document.getElementById("submitLoginBtn").addEventListener("click", submitLogin);
+  pinInput.addEventListener("keydown", e => { if(e.key === "Enter") submitLogin(); });
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    setAdminMode(false);
+    showToast("ভিউ মোডে লক করা হয়েছে।");
+  });
+
+  const pinModal = document.getElementById("pinModal");
+  document.getElementById("changePinBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    document.getElementById("oldPinInput").value = "";
+    document.getElementById("newPinInput").value = "";
+    document.getElementById("confirmPinInput").value = "";
+    document.getElementById("pinChangeError").textContent = "";
+    pinModal.classList.add("open");
+  });
+  document.getElementById("cancelPinBtn").addEventListener("click", () => pinModal.classList.remove("open"));
+  document.getElementById("savePinBtn").addEventListener("click", () => {
+    const oldP = document.getElementById("oldPinInput").value.trim();
+    const newP = document.getElementById("newPinInput").value.trim();
+    const confP = document.getElementById("confirmPinInput").value.trim();
+    const err = document.getElementById("pinChangeError");
+    if(hashPin(oldP) !== getStoredPinHash()){ err.textContent = "বর্তমান পিন সঠিক নয়।"; return; }
+    if(newP.length < 4){ err.textContent = "নতুন পিন কমপক্ষে ৪ অক্ষরের হতে হবে।"; return; }
+    if(newP !== confP){ err.textContent = "নতুন পিন দুটি মিলছে না।"; return; }
+    safeSet(PIN_STORAGE_KEY, hashPin(newP));
+    pinModal.classList.remove("open");
+    showToast("অ্যাডমিন পিন পরিবর্তন হয়েছে!");
+  });
+
+  document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+  document.getElementById("confirmOkBtn").addEventListener("click", () => {
+    const fn = confirmCallback;
+    closeConfirm();
+    if(fn) fn();
+  });
+
+  // Close modals on backdrop click
+  [loginModal, pinModal, document.getElementById("confirmModal")].forEach(m => {
+    m.addEventListener("click", e => { if(e.target === m) m.classList.remove("open"); });
+  });
+
+  // --- Shared Date Init ---
+  const now = new Date();
+  const localDate = new Date(now.getTime() - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const currentMonth = localDate.slice(0,7);
+
+  const overviewMonthEl = document.getElementById("overviewMonth");
+  const entryDateEl = document.getElementById("entryDate");
+  const marketMonthEl = document.getElementById("marketMonth");
+  const buyerEl = document.getElementById("buyer");
+  const marketRowsEl = document.getElementById("marketRows");
+  const messMonthEl = document.getElementById("messMonthPicker");
+
+  overviewMonthEl.value = currentMonth;
+  entryDateEl.value = localDate;
+  marketMonthEl.value = currentMonth;
+  messMonthEl.value = currentMonth;
+
+  // --- MARKET MODULE (exact key compatibility) ---
+  function getAllMarketRecords(){
+    try { return JSON.parse(safeGet(MARKET_KEY) || "{}"); } catch(e) { return {}; }
+  }
+  function saveAllMarketRecords(data){
+    safeSet(MARKET_KEY, JSON.stringify(data));
+  }
+
+  function addMarketRow(name="", qty="", price=""){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="num"></td>
+      <td><input class="product" type="text" aria-label="পণ্যের নাম" placeholder="পণ্যের নাম"></td>
+      <td><input class="qty" type="number" min="0" step="any" placeholder="পরিমাণ" aria-label="পরিমাণ"></td>
+      <td><input class="price" type="number" min="0" step="any" placeholder="দাম" aria-label="একক দাম"></td>
+      <td class="total-cell">—</td>
+      <td class="noprint admin-only-cell"><button class="btn-danger btn-small remove-row" type="button" aria-label="পণ্য মুছুন">✕</button></td>`;
+    const pEl = tr.querySelector(".product");
+    const qEl = tr.querySelector(".qty");
+    const prEl = tr.querySelector(".price");
+    const rmBtn = tr.querySelector(".remove-row");
+
+    pEl.value = name;
+    qEl.value = qty;
+    prEl.value = price;
+
+    pEl.disabled = !isAdmin;
+    qEl.disabled = !isAdmin;
+    prEl.disabled = !isAdmin;
+    rmBtn.style.display = isAdmin ? "inline-flex" : "none";
+
+    [pEl, qEl, prEl].forEach(x => x.addEventListener("input", updateMarketTotals));
+    rmBtn.addEventListener("click", () => {
+      if(!requireAdmin()) return;
+      tr.remove();
+      updateMarketTotals();
+    });
+    marketRowsEl.appendChild(tr);
+    updateMarketTotals();
+  }
+
+  function updateMarketTotals(){
+    let sum = 0;
+    [...marketRowsEl.rows].forEach((tr, i) => {
+      tr.querySelector(".num").textContent = fmt(i + 1);
+      const q = tr.querySelector(".qty").value;
+      const p = tr.querySelector(".price").value;
+      if(q !== "" && p !== "" && Number(q) >= 0 && Number(p) >= 0){
+        const c = Number(q) * Number(p);
+        tr.querySelector(".total-cell").textContent = "৳ " + fmt(c);
+        sum += c;
+      } else {
+        tr.querySelector(".total-cell").textContent = "—";
+      }
+    });
+    document.getElementById("marketGrand").textContent = "৳ " + fmt(sum);
+    return sum;
+  }
+
+  function collectCurrentDay(){
+    const items = [];
+    let total = 0;
+    [...marketRowsEl.rows].forEach(tr => {
+      const name = tr.querySelector(".product").value.trim();
+      const qty = tr.querySelector(".qty").value.trim();
+      const price = tr.querySelector(".price").value.trim();
+      if(name !== "" || qty !== "" || price !== ""){
+        const lineTotal = (qty !== "" && price !== "" && Number(qty) >= 0 && Number(price) >= 0) ? Number(qty)*Number(price) : 0;
+        total += lineTotal;
+        items.push({ name, qty, price });
+      }
+    });
+    return {
+      date: entryDateEl.value,
+      buyer: buyerEl.value.trim(),
+      items,
+      total: Number(total.toFixed(2)),
+      updatedAt: Date.now()
+    };
+  }
+
+  function loadDay(dateStr){
+    const records = getAllMarketRecords();
+    const rec = records[dateStr];
+    buyerEl.disabled = !isAdmin;
+    marketRowsEl.innerHTML = "";
+    if(rec && Array.isArray(rec.items) && rec.items.length > 0){
+      buyerEl.value = rec.buyer || "";
+      rec.items.forEach(it => addMarketRow(it.name || "", it.qty || "", it.price || ""));
+    } else {
+      buyerEl.value = "";
+      if(isAdmin){
+        for(let i = 0; i < 5; i++) addMarketRow();
+      } else {
+        marketRowsEl.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:14px">এই তারিখে কোনো বাজার হিসাব সেভ করা নেই।</td></tr>`;
+      }
+    }
+    document.querySelectorAll(".admin-only-cell").forEach(el => {
+      el.style.display = isAdmin ? "" : "none";
+    });
+    updateMarketTotals();
+  }
+
+  function renderMarketHistory(){
+    const records = getAllMarketRecords();
+    const selectedMonth = marketMonthEl.value;
+    const histBody = document.getElementById("marketHistoryBody");
+    histBody.innerHTML = "";
+
+    const keys = Object.keys(records)
+      .filter(d => !selectedMonth || d.startsWith(selectedMonth))
+      .sort((a,b) => b.localeCompare(a));
+
+    let monthSum = 0;
+    if(keys.length === 0){
+      histBody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:14px">এই মাসে এখনো কোনো হিসাব সেভ করা হয়নি।</td></tr>`;
+    } else {
+      keys.forEach(dateKey => {
+        const r = records[dateKey];
+        monthSum += Number(r.total || 0);
+        const tr = document.createElement("tr");
+        const actionLabel = isAdmin ? "দেখুন/এডিট" : "দেখুন";
+        const delBtnHtml = isAdmin ? `<button class="btn-small btn-danger" type="button" data-del="${escapeHtml(dateKey)}">মুছুন</button>` : "";
+        tr.innerHTML = `
+          <td style="white-space:nowrap;font-weight:600">${escapeHtml(dateKey)}</td>
+          <td>${r.buyer ? escapeHtml(r.buyer) : "—"}</td>
+          <td>${fmt((r.items||[]).length)} টি</td>
+          <td style="font-weight:700;color:var(--green);white-space:nowrap">৳ ${fmt(r.total || 0)}</td>
+          <td style="white-space:nowrap;display:flex;gap:6px">
+            <button class="btn-small btn-primary" type="button" data-load="${escapeHtml(dateKey)}">${actionLabel}</button>
+            ${delBtnHtml}
+          </td>`;
+        histBody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("savedDaysCount").textContent = fmt(keys.length);
+    document.getElementById("monthlyMarketTotal").textContent = "৳ " + fmt(monthSum);
+    document.getElementById("marketSummaryLabel").textContent = selectedMonth ? `${selectedMonth} মাসের মোট খরচ` : "মোট খরচ";
+
+    histBody.querySelectorAll("[data-load]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const d = btn.getAttribute("data-load");
+        entryDateEl.value = d;
+        marketMonthEl.value = d.slice(0,7);
+        loadDay(d);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        showToast(`${d} তারিখের হিসাব লোড হয়েছে`);
+      });
+    });
+
+    histBody.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if(!requireAdmin()) return;
+        const d = btn.getAttribute("data-del");
+        openConfirm(`${d} তারিখের বাজার হিসাব মুছে ফেলতে চান?`, () => {
+          const all = getAllMarketRecords();
+          delete all[d];
+          saveAllMarketRecords(all);
+          loadDay(entryDateEl.value);
+          renderMarketHistory();
+          renderOverview();
+          showToast("মুছে ফেলা হয়েছে");
+        });
+      });
+    });
+  }
+
+  document.getElementById("addMarketRowBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    addMarketRow();
+  });
+  document.getElementById("resetMarketRowsBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    marketRowsEl.innerHTML = "";
+    for(let i = 0; i < 5; i++) addMarketRow();
+    updateMarketTotals();
+  });
+  document.getElementById("saveDayBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    const d = entryDateEl.value;
+    if(!d){ showToast("আগে একটি তারিখ নির্বাচন করুন।"); return; }
+    const data = collectCurrentDay();
+    if(data.items.length === 0){ showToast("অন্তত একটি পণ্যের নাম বা দাম লিখুন।"); return; }
+    const all = getAllMarketRecords();
+    all[d] = data;
+    saveAllMarketRecords(all);
+    marketMonthEl.value = d.slice(0,7);
+    renderMarketHistory();
+    renderOverview();
+    showToast(`${d} তারিখের হিসাব সেভ হয়েছে!`);
+  });
+  entryDateEl.addEventListener("change", () => {
+    const d = entryDateEl.value;
+    if(d){
+      marketMonthEl.value = d.slice(0,7);
+      loadDay(d);
+      renderMarketHistory();
+    }
+  });
+  marketMonthEl.addEventListener("change", renderMarketHistory);
+  document.getElementById("clearAllMarketBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    openConfirm("আপনি কি সেভ করা সব দিনের বাজার হিসাব মুছে ফেলতে চান?", () => {
+      safeRemove(MARKET_KEY);
+      loadDay(entryDateEl.value);
+      renderMarketHistory();
+      renderOverview();
+      showToast("সব বাজার ইতিহাস মুছে ফেলা হয়েছে");
+    });
+  });
+
+  // A4 Download (available to everyone)
+  document.getElementById("downloadA4Btn").addEventListener("click", async () => {
+    const btn = document.getElementById("downloadA4Btn");
+    if(typeof html2canvas === "undefined"){
+      showToast("A4 ছবি তৈরি করতে ইন্টারনেট সংযোগ চালু করে আবার চেষ্টা করুন।");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "ছবি তৈরি হচ্ছে...";
+    let holder = null;
+    try{
+      const source = document.getElementById("marketPrintArea");
+      const clone = source.cloneNode(true);
+      const sourceInputs = source.querySelectorAll("input");
+      const cloneInputs = clone.querySelectorAll("input");
+      sourceInputs.forEach((input, i) => {
+        cloneInputs[i].value = input.value;
+        cloneInputs[i].setAttribute("value", input.value);
+      });
+      clone.querySelectorAll(".actions,.noprint,.admin-only,.admin-only-cell,.remove-row").forEach(el => el.remove());
+
+      clone.style.cssText = "display:block;width:980px;padding:28px 32px;background:#fff;color:#111;font-family:system-ui,'Noto Sans Bengali',sans-serif;";
+      clone.querySelectorAll(".panel").forEach(el => {
+        el.style.cssText = "display:block;border:0;box-shadow:none;padding:8px 0;margin:6px 0;background:#fff;";
+      });
+      const table = clone.querySelector("#marketTable");
+      if(table){
+        table.style.cssText = "width:100%;border-collapse:collapse;table-layout:fixed;";
+        clone.querySelectorAll("th").forEach(el => { el.style.cssText = "font-size:16px;font-weight:700;padding:10px 6px;border:1.5px solid #222;text-align:center;"; });
+        clone.querySelectorAll("td").forEach(el => { el.style.cssText = "font-size:15px;padding:8px 6px;border:1px solid #333;vertical-align:middle;"; });
+        clone.querySelectorAll("td input").forEach(el => { el.style.cssText = "border:0;width:100%;background:#fff;color:#111;font-size:15px;"; });
+      }
+      holder = document.createElement("div");
+      holder.style.cssText = "position:fixed;left:-20000px;top:0;width:980px;background:#fff;z-index:9999;";
+      holder.appendChild(clone);
+      document.body.appendChild(holder);
+
+      const rendered = await html2canvas(clone, { backgroundColor:"#fff", scale:2, useCORS:true, logging:false });
+      const page = document.createElement("canvas");
+      page.width = 2480; page.height = 3508;
+      const ctx = page.getContext("2d");
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, page.width, page.height);
+      const margin = 115, maxW = page.width - margin*2, maxH = page.height - margin*2;
+      const ratio = Math.min(maxW / rendered.width, maxH / rendered.height);
+      const w = rendered.width * ratio, h = rendered.height * ratio;
+      ctx.drawImage(rendered, (page.width - w)/2, margin, w, h);
+
+      const blob = await new Promise(resolve => page.toBlob(resolve, "image/png"));
+      if(!blob) throw new Error("Blob error");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `market-${entryDateEl.value || "A4"}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("A4 ছবি ডাউনলোড হয়েছে!");
+    } catch(e){
+      showToast("ছবি তৈরি করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+    } finally {
+      if(holder && holder.parentNode) holder.parentNode.removeChild(holder);
+      btn.disabled = false; btn.textContent = "A4 ছবি ডাউনলোড";
+    }
+  });
+
+  // --- MESS MODULE (exact key compatibility) ---
+  function messStorageKey(monthStr){
+    return MESS_KEY_PREFIX + (monthStr || messMonthEl.value);
+  }
+  function createDefaultMessState(){
+    const members = [];
+    for(let i = 1; i <= DEFAULT_MEMBERS; i++){
+      members.push({ id: "m_" + Date.now() + "_" + i, name: "সদস্য " + i, meals: Array(DAYS).fill(0) });
+    }
+    return { members };
+  }
+  function loadMessState(monthStr){
+    try {
+      const raw = safeGet(messStorageKey(monthStr));
+      if(!raw) return createDefaultMessState();
+      const parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed.members)) return createDefaultMessState();
+      return parsed;
+    } catch(e) {
+      return createDefaultMessState();
+    }
+  }
+  function saveMessState(){
+    safeSet(messStorageKey(messMonthEl.value), JSON.stringify(messState));
+  }
+
+  let messState = loadMessState(messMonthEl.value);
+
+  function buildMessHeader(){
+    const head = document.getElementById("messHeadRow");
+    head.innerHTML = "";
+    const thIdx = document.createElement("th");
+    thIdx.textContent = "ক্রমিক"; thIdx.className = "sticky-col-1";
+    head.appendChild(thIdx);
+
+    const thName = document.createElement("th");
+    thName.textContent = "সদস্যের নাম"; thName.className = "sticky-col-2";
+    head.appendChild(thName);
+
+    for(let d = 1; d <= DAYS; d++){
+      const th = document.createElement("th");
+      th.textContent = d;
+      th.className = "day-col";
+      head.appendChild(th);
+    }
+    const thTotal = document.createElement("th");
+    thTotal.textContent = "মোট";
+    thTotal.style.width = "42px";
+    head.appendChild(thTotal);
+
+    if(isAdmin){
+      const thAction = document.createElement("th");
+      thAction.textContent = "অ্যাকশন";
+      head.appendChild(thAction);
+    }
+  }
+
+  function updateMessTotals(){
+    const dayTotals = Array(DAYS).fill(0);
+    let grandTotal = 0;
+    messState.members.forEach((member, idx) => {
+      const rowSum = member.meals.reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const el = document.getElementById("messRowTotal_" + idx);
+      if(el) el.textContent = rowSum;
+      member.meals.forEach((v, d) => { dayTotals[d] += Number(v) || 0; });
+      grandTotal += rowSum;
+    });
+
+    const foot = document.getElementById("messFootRow");
+    foot.innerHTML = "";
+    const tdLabel = document.createElement("td");
+    tdLabel.colSpan = 2; tdLabel.className = "sticky-col-1";
+    tdLabel.textContent = "দৈনিক মোট মিল";
+    foot.appendChild(tdLabel);
+
+    for(let d = 0; d < DAYS; d++){
+      const td = document.createElement("td");
+      td.textContent = dayTotals[d];
+      td.className = "day-col";
+      foot.appendChild(td);
+    }
+    const tdGrand = document.createElement("td");
+    tdGrand.textContent = grandTotal;
+    foot.appendChild(tdGrand);
+
+    if(isAdmin){
+      const tdEmpty = document.createElement("td");
+      tdEmpty.textContent = "";
+      foot.appendChild(tdEmpty);
+    }
+
+    document.getElementById("totalMembers").textContent = messState.members.length;
+    document.getElementById("grandTotalMeals").textContent = grandTotal;
+  }
+
+  function renderMessTable(){
+    buildMessHeader();
+    const body = document.getElementById("messBody");
+    body.innerHTML = "";
+    messState.members.forEach((member, idx) => {
+      const tr = document.createElement("tr");
+      const tdIdx = document.createElement("td");
+      tdIdx.className = "sticky-col-1";
+      tdIdx.textContent = idx + 1;
+      tr.appendChild(tdIdx);
+
+      const tdName = document.createElement("td");
+      tdName.className = "sticky-col-2";
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.className = "name-input";
+      nameInput.value = member.name;
+      nameInput.disabled = !isAdmin;
+      nameInput.addEventListener("input", e => {
+        if(!isAdmin) return;
+        messState.members[idx].name = e.target.value;
+        saveMessState();
+      });
+      tdName.appendChild(nameInput);
+      tr.appendChild(tdName);
+
+      for(let d = 0; d < DAYS; d++){
+        const td = document.createElement("td");
+        td.className = "day-col";
+        const input = document.createElement("input");
+        input.type = "number";
+        input.min = "0";
+        input.step = "0.5";
+        input.className = "meal-input";
+        input.value = member.meals[d] ?? 0;
+        input.disabled = !isAdmin;
+        input.addEventListener("input", e => {
+          if(!isAdmin) return;
+          const val = parseFloat(e.target.value);
+          messState.members[idx].meals[d] = isNaN(val) || val < 0 ? 0 : val;
+          saveMessState();
+          updateMessTotals();
+        });
+        td.appendChild(input);
+        tr.appendChild(td);
+      }
+
+      const tdTotal = document.createElement("td");
+      tdTotal.className = "row-total";
+      tdTotal.id = "messRowTotal_" + idx;
+      tr.appendChild(tdTotal);
+
+      if(isAdmin){
+        const tdDel = document.createElement("td");
+        const delBtn = document.createElement("button");
+        delBtn.className = "btn-danger btn-small";
+        delBtn.textContent = "মুছুন";
+        delBtn.addEventListener("click", () => {
+          if(!requireAdmin()) return;
+          openConfirm(`${member.name} কে তালিকা থেকে মুছে ফেলতে চান?`, () => {
+            messState.members.splice(idx, 1);
+            saveMessState();
+            renderMessTable();
+            renderOverview();
+            showToast("সদস্য মুছে ফেলা হয়েছে");
+          });
+        });
+        tdDel.appendChild(delBtn);
+        tr.appendChild(tdDel);
+      }
+      body.appendChild(tr);
+    });
+    updateMessTotals();
+  }
+
+  function addNewMember(){
+    if(!requireAdmin()) return;
+    const input = document.getElementById("newMemberName");
+    const name = input.value.trim() || ("সদস্য " + (messState.members.length + 1));
+    messState.members.push({
+      id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+      name,
+      meals: Array(DAYS).fill(0)
+    });
+    input.value = "";
+    saveMessState();
+    renderMessTable();
+    renderOverview();
+    showToast(`${name} যোগ করা হয়েছে`);
+  }
+  document.getElementById("addMemberBtn").addEventListener("click", addNewMember);
+  document.getElementById("newMemberName").addEventListener("keydown", e => {
+    if(e.key === "Enter") addNewMember();
+  });
+  messMonthEl.addEventListener("change", () => {
+    messState = loadMessState(messMonthEl.value);
+    renderMessTable();
+  });
+  document.getElementById("exportCsvBtn").addEventListener("click", () => {
+    const header = ["ক্রমিক","সদস্যের নাম", ...Array.from({length:DAYS}, (_,i)=>"দিন "+(i+1)), "মোট"];
+    const rows = [header.join(",")];
+    messState.members.forEach((m, idx) => {
+      const total = m.meals.reduce((a,b) => a + (Number(b)||0), 0);
+      const safeName = '"' + String(m.name).replace(/"/g, '""') + '"';
+      rows.push([idx+1, safeName, ...m.meals, total].join(","));
+    });
+    const blob = new Blob(["\uFEFF" + rows.join("\n")], { type:"text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "mess_meals_" + messMonthEl.value + ".csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("CSV ডাউনলোড হয়েছে!");
+  });
+  document.getElementById("downloadMessA4Btn").addEventListener("click", async () => {
+    const btn = document.getElementById("downloadMessA4Btn");
+    if(typeof html2canvas === "undefined"){
+      showToast("A4 ছবি তৈরি করতে ইন্টারনেট সংযোগ চালু করে আবার চেষ্টা করুন।");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "ছবি তৈরি হচ্ছে...";
+    let holder = null;
+    try{
+      const mStr = messMonthEl.value || currentMonth;
+      const mRecords = getAllMarketRecords();
+      const monthMarketKeys = Object.keys(mRecords).filter(d => d.startsWith(mStr));
+      const totalMarketCost = monthMarketKeys.reduce((acc, k) => acc + Number(mRecords[k].total || 0), 0);
+
+      let grandMeals = 0;
+      const dayTotals = Array(DAYS).fill(0);
+      const rowsHtml = messState.members.map((member, idx) => {
+        const meals = Array.from({ length: DAYS }, (_, d) => Number(member.meals[d]) || 0);
+        const rowSum = meals.reduce((a, b) => a + b, 0);
+        grandMeals += rowSum;
+        meals.forEach((v, d) => { dayTotals[d] += v; });
+        const dayCells = meals.map(v => `<td style="border:1px solid #334155;padding:4px 2px;text-align:center;font-size:11px;color:${v > 0 ? '#0f172a' : '#94a3b8'};font-weight:${v > 0 ? '700' : '400'};">${v > 0 ? v : '0'}</td>`).join("");
+        return `<tr>
+          <td style="border:1px solid #334155;padding:4px 3px;text-align:center;font-size:11px;">${idx + 1}</td>
+          <td style="border:1px solid #334155;padding:4px 6px;text-align:left;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px;">${escapeHtml(member.name)}</td>
+          ${dayCells}
+          <td style="border:1px solid #334155;padding:4px 4px;text-align:center;font-size:11.5px;font-weight:700;background:#ecfdf5;color:#166534;">${rowSum}</td>
+        </tr>`;
+      }).join("");
+
+      const mealRate = grandMeals > 0 ? totalMarketCost / grandMeals : 0;
+      const headerDays = Array.from({ length: DAYS }, (_, d) => `<th style="border:1px solid #1e293b;padding:6px 2px;background:#1e3a8a;color:#fff;font-size:11px;text-align:center;width:30px;">${d + 1}</th>`).join("");
+      const footerDays = dayTotals.map(v => `<td style="border:1px solid #1e293b;padding:6px 2px;background:#eff6ff;font-size:11px;font-weight:700;text-align:center;">${v}</td>`).join("");
+
+      const sheet = document.createElement("div");
+      sheet.style.cssText = "width:1560px;background:#ffffff;color:#0f172a;padding:24px 28px;font-family:system-ui,'Noto Sans Bengali',Arial,sans-serif;box-sizing:border-box;";
+      sheet.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:12px;">
+          <div>
+            <div style="font-size:24px;font-weight:800;color:#1e3a8a;margin:0 0 3px;">মেস হাজিরা ও মিল খাতা — ${escapeHtml(mStr)}</div>
+            <div style="font-size:13px;color:#475569;">মোট সদস্য: <strong>${fmt(messState.members.length)}</strong> জন · সর্বমোট মিল: <strong>${fmt(grandMeals)}</strong></div>
+          </div>
+          <div style="text-align:right;font-size:13px;color:#1e293b;line-height:1.5;">
+            <div>মাসিক বাজার খরচ: <strong>৳ ${fmt(totalMarketCost)}</strong></div>
+            <div>মিল রেট (গড়): <strong>৳ ${fmt(mealRate)}</strong></div>
+          </div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #1e293b;padding:6px 3px;background:#1e3a8a;color:#fff;font-size:11px;text-align:center;width:36px;">নং</th>
+              <th style="border:1px solid #1e293b;padding:6px 6px;background:#1e3a8a;color:#fff;font-size:11.5px;text-align:left;width:145px;">সদস্যের নাম</th>
+              ${headerDays}
+              <th style="border:1px solid #1e293b;padding:6px 4px;background:#166534;color:#fff;font-size:11.5px;text-align:center;width:54px;">মোট</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="border:1px solid #1e293b;padding:6px 6px;background:#eff6ff;font-size:11.5px;font-weight:800;text-align:right;">দৈনিক মোট মিল</td>
+              ${footerDays}
+              <td style="border:1px solid #1e293b;padding:6px 4px;background:#dcfce7;color:#14532d;font-size:12px;font-weight:800;text-align:center;">${grandMeals}</td>
+            </tr>
+          </tfoot>
+        </table>
+      `;
+
+      holder = document.createElement("div");
+      holder.style.cssText = "position:fixed;left:-20000px;top:0;width:1560px;background:#fff;z-index:9999;";
+      holder.appendChild(sheet);
+      document.body.appendChild(holder);
+
+      const rendered = await html2canvas(sheet, { backgroundColor:"#ffffff", scale:2, useCORS:true, logging:false });
+      const page = document.createElement("canvas");
+      // A4 Landscape (300 DPI equivalent)
+      page.width = 3508;
+      page.height = 2480;
+      const ctx = page.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, page.width, page.height);
+      const margin = 90;
+      const maxW = page.width - margin * 2;
+      const maxH = page.height - margin * 2;
+      const ratio = Math.min(maxW / rendered.width, maxH / rendered.height);
+      const w = rendered.width * ratio;
+      const h = rendered.height * ratio;
+      ctx.drawImage(rendered, (page.width - w) / 2, (page.height - h) / 2, w, h);
+
+      const blob = await new Promise(resolve => page.toBlob(resolve, "image/png"));
+      if(!blob) throw new Error("Blob error");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `mess-attendance-${mStr}-A4.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("হাজিরা খাতার A4 ছবি ডাউনলোড হয়েছে!");
+    } catch(e){
+      showToast("ছবি তৈরি করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+    } finally {
+      if(holder && holder.parentNode) holder.parentNode.removeChild(holder);
+      btn.disabled = false;
+      btn.textContent = "A4 ছবি ডাউনলোড";
+    }
+  });
+
+  document.getElementById("resetMessBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    openConfirm("এই মাসের সব মিল ডেটা মুছে আবার ডিফল্ট ৩৫ জন সদস্যে ফিরে যেতে চান?", () => {
+      messState = createDefaultMessState();
+      saveMessState();
+      renderMessTable();
+      renderOverview();
+      showToast("মিল ডেটা রিসেট হয়েছে");
+    });
+  });
+
+  // --- OVERVIEW MODULE ---
+  function renderOverview(){
+    const mStr = overviewMonthEl.value;
+    const marketRecords = getAllMarketRecords();
+    const monthKeys = Object.keys(marketRecords).filter(d => !mStr || d.startsWith(mStr));
+    const totalCost = monthKeys.reduce((acc, k) => acc + Number(marketRecords[k].total || 0), 0);
+
+    const mState = loadMessState(mStr);
+    let totalMeals = 0;
+    const memberTotals = mState.members.map(m => {
+      const sum = (m.meals || []).reduce((a,b) => a + (Number(b)||0), 0);
+      totalMeals += sum;
+      return { name: m.name, meals: sum };
+    });
+    const mealRate = totalMeals > 0 ? totalCost / totalMeals : 0;
+
+    document.getElementById("ovTotalCost").textContent = "৳ " + fmt(totalCost);
+    document.getElementById("ovTotalMeals").textContent = fmt(totalMeals);
+    document.getElementById("ovMealRate").textContent = "৳ " + fmt(mealRate);
+    document.getElementById("ovMetaCount").textContent = `${fmt(mState.members.length)} / ${fmt(monthKeys.length)}`;
+
+    const ovBody = document.getElementById("overviewBody");
+    ovBody.innerHTML = "";
+    const activeMembers = memberTotals.filter(m => m.meals > 0);
+    const listToShow = activeMembers.length > 0 ? activeMembers : memberTotals.slice(0, 10);
+    listToShow.forEach((m, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${fmt(i+1)}</td>
+        <td>${escapeHtml(m.name)}</td>
+        <td>${fmt(m.meals)}</td>
+        <td style="font-weight:700;color:var(--green)">৳ ${fmt(m.meals * mealRate)}</td>`;
+      ovBody.appendChild(tr);
+    });
+  }
+  overviewMonthEl.addEventListener("change", renderOverview);
+
+  // --- BACKUP / RESTORE (ADMIN ONLY) ---
+  document.getElementById("exportBackupBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    const messAll = {};
+    try {
+      for(let i = 0; i < localStorage.length; i++){
+        const k = localStorage.key(i);
+        if(k && k.startsWith(MESS_KEY_PREFIX)){
+          messAll[k] = JSON.parse(localStorage.getItem(k) || "{}");
+        }
+      }
+    } catch(e) {}
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      market: getAllMarketRecords(),
+      mess: messAll
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type:"application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = `mess-backup-${localDate}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("সম্পূর্ণ ব্যাকআপ ডাউনলোড হয়েছে!");
+  });
+
+  const importFileInput = document.getElementById("importFileInput");
+  document.getElementById("importBackupBtn").addEventListener("click", () => {
+    if(!requireAdmin()) return;
+    importFileInput.value = "";
+    importFileInput.click();
+  });
+  importFileInput.addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || "{}"));
+        if(parsed.market && typeof parsed.market === "object"){
+          saveAllMarketRecords(parsed.market);
+        }
+        if(parsed.mess && typeof parsed.mess === "object"){
+          Object.keys(parsed.mess).forEach(k => {
+            if(k.startsWith(MESS_KEY_PREFIX)){
+              safeSet(k, JSON.stringify(parsed.mess[k]));
+            }
+          });
+        }
+        messState = loadMessState(messMonthEl.value);
+        loadDay(entryDateEl.value);
+        renderMarketHistory();
+        renderMessTable();
+        renderOverview();
+        showToast("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+      } catch(err) {
+        showToast("ফাইলটি সঠিক JSON ব্যাকআপ নয়।");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // --- Initial Render (Starts Locked in View Mode) ---
+  setAdminMode(false);
+})();
+</script>
+</body>
+</html>
