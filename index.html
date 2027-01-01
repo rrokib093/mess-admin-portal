@@ -3,127 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mess Admin Portal</title>
+    <title>মেস ও বাজার হিসাব পোর্টাল</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; color: #333; padding: 20px; }
-        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        :root {
+            --green: #1f6f4a;
+            --green-dark: #175639;
+            --blue: #1e3a8a;
+            --blue-light: #effeff;
+            --bg: #f4f6f4;
+            --card: #ffffff;
+            --ink: #1f2937;
+            --muted: #5fcb64;
+            --border: #b9d3dd;
+            --red: #b91c1c;
+            --red-bg: #fef2f2;
+            --amber: #92400e;
+            --amber-bg: #fffbeb;
+            --shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.4; padding-bottom: 20px; }
         
-        /* লগইন স্টাইল */
-        .admin-login { display: flex; gap: 10px; margin-bottom: 20px; background: #eef1f6; padding: 15px; border-radius: 6px; align-items: center; }
-        .admin-login input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; flex: 1; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--green); color: #fff; margin-bottom: 12px; }
+        .top-bar h1 { font-size: 16px; font-weight: 600; }
+        .pin-btn { background: var(--green-dark); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 4px; font-size: 12px; }
         
-        button { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        button:hover { opacity: 0.9; }
-        button.logout { background-color: #f44336; }
+        .card { background: var(--card); border-radius: 6px; padding: 12px 14px; margin: 0 12px 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .card-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--green-dark); display: flex; align-items: center; gap: 6px; }
         
-        .hidden { display: none !important; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px; }
+        .stat-label { font-size: 11px; color: #64748b; margin-bottom: 4px; }
+        .stat-value { font-size: 18px; font-weight: bold; color: var(--green); }
         
-        /* টেবিল ও সেকশন স্টাইল */
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 25px; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { background-color: #f2f2f2; font-weight: bold; }
+        .tabs { display: flex; gap: 8px; margin: 0 12px 12px; }
+        .tabs button { flex: 1; padding: 10px; border: none; border-radius: 6px; background: #e2e8f0; color: #475569; font-weight: 500; font-size: 13px; }
+        .tabs button.active { background: var(--green); color: #fff; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+        th { background: #f8fafc; color: #475569; text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 500; }
+        td { padding: 8px; border-bottom: 1px solid #f1f5f9; }
         
-        .admin-section { border-top: 2px solid #e0e0e0; padding-top: 20px; margin-top: 20px; }
-        .form-group { display: flex; gap: 10px; margin-top: 10px; margin-bottom: 15px; }
-        .form-group input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; flex: 2; }
-        .form-group input[type="number"] { flex: 1; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
+        input:focus { border-color: var(--green); }
+        button.action-btn { width: 100%; padding: 12px; background: var(--green); color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; }
+        
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 100; }
+        .modal.active { display: flex; }
+        .modal-content { background: #fff; width: 90%; max-width: 400px; padding: 20px; border-radius: 8px; }
+        
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 4px; display: none; z-index: 200; }
+        .toast.show { display: block; }
+
+        .p-btn { border: 1px solid var(--border); padding: 4px 8px; background: #fff; border-radius: 4px; font-size: 12px; }
+        .p-btn.one { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+        .p-btn.zero { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+        
+        .admin-lock-bar { background: var(--amber-bg); border: 1px solid var(--amber); padding: 8px 12px; margin: 0 12px 12px; border-radius: 6px; font-size: 12px; color: var(--amber); display: flex; align-items: center; justify-content: space-between; }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- অ্যাডমিন লগইন ও স্ট্যাটাস -->
-        <div class="admin-login">
-            <div id="adminLoginInputs" style="display: flex; gap: 10px; width: 100%;">
-                <input type="email" id="adminEmail" placeholder="অ্যাডমিন ইমেইল">
-                <input type="password" id="adminPass" placeholder="পাসওয়ার্ড">
-                <button onclick="loginAdmin()">লগইন</button>
+    <div class="top-bar">
+        <h1>মেস ও বাজার হিসাব পোর্টাল</h1>
+        <button id="lockBtn" class="pin-btn">লক করুন</button>
+    </div>
+
+    <div id="lockMessage" class="admin-lock-bar" style="display:none;">
+        <span>ভিউ মোড চালু। পরিবর্তন করতে উপরে লক পিন বাটনে ক্লিক করুন।</span>
+    </div>
+
+    <div class="tabs">
+        <button id="tab1Btn" class="active">সারসংক্ষেপ</button>
+        <button id="tab2Btn">বাজার হিসাব</button>
+        <button id="tab3Btn">হাজিরা ও মিল</button>
+    </div>
+
+    <!-- TAB 1: Dashboard -->
+    <div id="tab1" class="card">
+        <div class="card-title">পরিসংখ্যান</div>
+        <div class="grid-2">
+            <div class="stat-box">
+                <div class="stat-label">মাসিক বাজার খরচ</div>
+                <div class="stat-value" id="showTotalCost">৳০</div>
             </div>
-            <div id="adminUserStatus" class="hidden" style="display: flex; gap: 10px; width: 100%; justify-content: space-between; align-items: center;">
-                <span id="loggedInUserText" style="font-weight: bold; color: #2e7d32;">অ্যাডমিন হিসেবে লগইন করা আছে</span>
-                <button class="logout" onclick="logoutAdmin()">লগআউট</button>
+            <div class="stat-box">
+                <div class="stat-label">মোট মিল সংখ্যা</div>
+                <div class="stat-value" id="showTotalMeals">০</div>
             </div>
-        </div>
-
-        <h1>মেস ও বাজার ম্যানেজমেন্ট পোর্টাল</h1>
-
-        <!-- সাধারণ পোর্টাল কন্টেন্ট (সকলের জন্য দৃশ্যমান) -->
-        <div id="portalContent">
-            <!-- সামারি অংশ -->
-            <h2>হিসাবের সামারি</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>বিবরণ</th>
-                        <th>পরিমাণ</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>মোট বাজার খরচ</td><td id="totalMarket">০</td></tr>
-                    <tr><td>মোট মিল সংখ্যা</td><td id="totalMeal">০</td></tr>
-                    <tr><td>মিল রেট</td><td id="mealRate">০.০০</td></tr>
-                </tbody>
-            </table>
-
-            <!-- বাজার খরচের বিবরণ -->
-            <h2>বাজার খরচের তালিকা</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>তারিখ/বিবরণ</th>
-                        <th>খরচ (টাকা)</th>
-                    </tr>
-                </thead>
-                <tbody id="marketBody">
-                    <tr><td colspan="2">কোনো বাজার খরচ যোগ করা হয়নি</td></tr>
-                </tbody>
-            </table>
-
-            <!-- মিলের হিসাব -->
-            <h2>বর্তমান মাসের মিল হিসাব</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>সদস্যের নাম</th>
-                        <th>মিল সংখ্যা</th>
-                        <th>মোট খরচ (টাকা)</th>
-                    </tr>
-                </thead>
-                <tbody id="mealBody">
-                    <tr><td colspan="3">কোনো মিল হিসাব নেই</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- অ্যাডমিন কন্ট্রোল প্যানেল (শুধুমাত্র লগইন করলে দৃশ্যমান হবে) -->
-        <div id="adminControls" class="admin-section hidden">
-            <h2>অ্যাডমিন কন্ট্রোল প্যানেল</h2>
-            
-            <h3>বাজার খরচ যোগ করুন</h3>
-            <div class="form-group">
-                <input type="text" id="marketItem" placeholder="বাজারের বিবরণ বা তারিখ">
-                <input type="number" id="marketCost" placeholder="টাকা">
-                <button onclick="saveMarketData()">বাজার সেভ করুন</button>
+            <div class="stat-box">
+                <div class="stat-label">মিল রেট (গড়)</div>
+                <div class="stat-value" id="showMealRate">৳০.০০</div>
             </div>
-
-            <h3>সদস্যের মিল আপডেট করুন</h3>
-            <div class="form-group">
-                <input type="text" id="memberName" placeholder="সদস্যের নাম">
-                <input type="number" id="memberMeals" placeholder="মিল সংখ্যা">
-                <button onclick="saveMealData()">মিল আপডেট করুন</button>
+            <div class="stat-box">
+                <div class="stat-label">সদস্য সংখ্যা</div>
+                <div class="stat-value" id="showMembersCount">০</div>
             </div>
         </div>
     </div>
 
-    <!-- ফায়ারবেস স্ক্রিপ্ট -->
+    <!-- TAB 2: Market -->
+    <div id="tab2" class="card admin-section active">
+        <div class="card-title">নতুন বাজার খরচ যোগ করুন</div>
+        <div class="input-group">
+            <input type="text" id="marketNote" placeholder="বাজারের বিবরণ বা তারিখ">
+            <input type="number" id="marketAmount" placeholder="টাকা">
+            <button class="action-btn" onclick="addMarket()">বাজার যোগ করুন</button>
+        </div>
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
+        <div class="card-title">বাজার খরচের তালিকা</div>
+        <table id="marketTable">
+            <thead>
+                <tr>
+                    <th>বিবরণ ও তারিখ</th>
+                    <th>টাকা</th>
+                    <th style="width: 50px;"></th>
+                </tr>
+            </thead>
+            <tbody id="marketList"></tbody>
+        </table>
+    </div>
+
+    <!-- TAB 3: Meals -->
+    <div id="tab3" class="card admin-section">
+        <div class="admin-section" id="adminMemberAdd">
+            <div class="card-title">নতুন সদস্য যুক্ত করুন</div>
+            <div class="input-group">
+                <input type="text" id="newMemberName" placeholder="সদস্যের নাম">
+                <button class="action-btn" onclick="addMember()">সদস্য যোগ করুন</button>
+            </div>
+            <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
+        </div>
+        
+        <div class="card-title">বর্তমান মাসের মিল হিসাব</div>
+        <table id="memberTable">
+            <thead>
+                <tr>
+                    <th>সদস্য</th>
+                    <th>মোট মিল</th>
+                    <th>আনুমানিক খরচ</th>
+                    <th style="width: 80px;">হাজিরা</th>
+                </tr>
+            </thead>
+            <tbody id="memberList"></tbody>
+        </table>
+
+        <div style="margin-top: 16px;">
+            <button class="p-btn" onclick="openModal('backupModal')">ডেটা ব্যাকআপ (JSON)</button>
+        </div>
+    </div>
+
+    <!-- PIN Modal -->
+    <div id="pinModal" class="modal">
+        <div class="modal-content">
+            <h3>পাসওয়ার্ড / পিন লিখুন</h3>
+            <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">ডিফল্ট পিন: ১২৩৪</p>
+            <div class="input-group">
+                <input type="password" id="pinInput" placeholder="পিন কোড">
+                <button class="action-btn" onclick="checkPin()">আনলক করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup Modal -->
+    <div id="backupModal" class="modal">
+        <div class="modal-content">
+            <h3>ডেটা ব্যাকআপ ও রিস্টোর</h3>
+            <button class="action-btn" onclick="backupData()" style="margin-bottom: 8px;">JSON ফাইল ডাউনলোড</button>
+            <input type="file" id="restoreFile" onchange="restoreData(this)" accept=".json">
+            <button class="action-btn" onclick="closeModal('backupModal')" style="background:#64748b; margin-top:8px;">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Firebase SDK Setup -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-        // ফায়ারবেস কনফিগারেশন
         const firebaseConfig = {
             apiKey: "AIzaSyANJLpCvTIv-Wk-iuRdaWhVIt7Xn2OpUfg",
             authDomain: "mess-admin-portal.firebaseapp.com",
@@ -136,163 +199,192 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        const auth = getAuth(app);
 
-        let currentMarkets = {};
-        let currentMeals = {};
-
-        // রিয়েল-টাইম লিসেনার: বাজার খরচ
-        onSnapshot(doc(db, "portal", "market"), (snap) => {
-            if (snap.exists()) {
-                currentMarkets = snap.data().records || {};
-                renderAll();
-            } else {
-                currentMarkets = {};
-                renderAll();
-            }
-        });
-
-        // রিয়েল-টাইম লিসেনার: মিল হিসাব
-        onSnapshot(doc(db, "mess", "jan_2027"), (snap) => {
-            if (snap.exists()) {
-                currentMeals = snap.data().members || {};
-                renderAll();
-            } else {
-                currentMeals = {};
-                renderAll();
-            }
-        });
-
-        // লগইন স্টেট ট্র্যাকার
-        onAuthStateChanged(auth, (user) => {
-            const adminControls = document.getElementById("adminControls");
-            const adminLoginInputs = document.getElementById("adminLoginInputs");
-            const adminUserStatus = document.getElementById("adminUserStatus");
-
-            if (user) {
-                adminControls.classList.remove("hidden");
-                adminLoginInputs.classList.add("hidden");
-                adminUserStatus.classList.remove("hidden");
-            } else {
-                adminControls.classList.add("hidden");
-                adminLoginInputs.classList.remove("hidden");
-                adminUserStatus.classList.add("hidden");
-            }
-        });
-
-        // লগইন ফাংশন
-        window.loginAdmin = async () => {
-            const email = document.getElementById("adminEmail").value;
-            const pass = document.getElementById("adminPass").value;
-            if (!email || !pass) {
-                alert("দয়া করে ইমেইল ও পাসওয়ার্ড লিখুন।");
-                return;
-            }
-            try {
-                await signInWithEmailAndPassword(auth, email, pass);
-                alert("লগইন সফল হয়েছে!");
-            } catch (error) {
-                alert("লগইন ব্যর্থ: " + error.message);
-            }
+        let APP_DATA = {
+            members: {},
+            market: []
         };
+        let IS_LOCKED = false;
+        let CORRECT_PIN = localStorage.getItem("MESS_PIN") || "1234";
 
-        // লগআউট ফাংশন
-        window.logoutAdmin = async () => {
-            await signOut(auth);
-            alert("লগআউট হয়েছে।");
-        };
-
-        // বাজার ডাটা সেভ ফাংশন
-        window.saveMarketData = async () => {
-            const item = document.getElementById("marketItem").value;
-            const cost = parseFloat(document.getElementById("marketCost").value);
-            if (!item || isNaN(cost)) {
-                alert("সঠিক বিবরণ ও টাকা লিখুন।");
-                return;
-            }
-
-            // নতুন খরচ যোগ বা আপডেট
-            currentMarkets[item] = (currentMarkets[item] || 0) + cost;
-            try {
-                await setDoc(doc(db, "portal", "market"), { records: currentMarkets, updatedAt: Date.now() });
-                document.getElementById("marketItem").value = "";
-                document.getElementById("marketCost").value = "";
-                alert("বাজার খরচ সেভ হয়েছে!");
-            } catch (error) {
-                alert("ডাটাবেসে সেভ করতে সমস্যা হয়েছে: " + error.message);
-            }
-        };
-
-        // মিল ডাটা সেভ ফাংশন
-        window.saveMealData = async () => {
-            const name = document.getElementById("memberName").value.trim();
-            const meals = parseInt(document.getElementById("memberMeals").value);
-            if (!name || isNaN(meals)) {
-                alert("সদস্যের নাম ও মিল সংখ্যা লিখুন।");
-                return;
-            }
-
-            currentMeals[name] = (currentMeals[name] || 0) + meals;
-            try {
-                await setDoc(doc(db, "mess", "jan_2027"), { members: currentMeals, updatedAt: Date.now() });
-                document.getElementById("memberName").value = "";
-                document.getElementById("memberMeals").value = "";
-                alert("মিল আপডেট সফল হয়েছে!");
-            } catch (error) {
-                alert("ডাটাবেসে আপডেট করতে সমস্যা হয়েছে: " + error.message);
-            }
-        };
-
-        // UI রেন্ডার ফাংশন
-        function renderAll() {
-            // বাজার হিসাব
-            let totalMarket = 0;
-            const marketBody = document.getElementById("marketBody");
-            marketBody.innerHTML = "";
-
-            const marketKeys = Object.keys(currentMarkets);
-            if (marketKeys.length === 0) {
-                marketBody.innerHTML = '<tr><td colspan="2">কোনো বাজার খরচ যোগ করা হয়নি</td></tr>';
-            } else {
-                marketKeys.forEach(item => {
-                    const cost = currentMarkets[item] || 0;
-                    totalMarket += cost;
-                    const row = document.createElement("tr");
-                    row.innerHTML = `<td>${item}</td><td>${cost.toFixed(2)}</td>`;
-                    marketBody.appendChild(row);
-                });
-            }
-
-            // মিল হিসাব
-            let totalMeals = 0;
-            const mealBody = document.getElementById("mealBody");
-            mealBody.innerHTML = "";
-
-            const mealKeys = Object.keys(currentMeals);
-            if (mealKeys.length === 0) {
-                mealBody.innerHTML = '<tr><td colspan="3">কোনো মিল হিসাব নেই</td></tr>';
-            } else {
-                mealKeys.forEach(name => {
-                    const count = currentMeals[name] || 0;
-                    totalMeals += count;
-                });
-
-                const mealRate = totalMeals > 0 ? (totalMarket / totalMeals) : 0;
-
-                mealKeys.forEach(name => {
-                    const count = currentMeals[name] || 0;
-                    const cost = mealRate * count;
-                    const row = document.createElement("tr");
-                    row.innerHTML = `<td>${name}</td><td>${count}</td><td>${cost.toFixed(2)}</td>`;
-                    mealBody.appendChild(row);
-                });
-
-                document.getElementById("totalMeal").innerText = totalMeals;
-                document.getElementById("mealRate").innerText = mealRate.toFixed(2);
-            }
-
-            document.getElementById("totalMarket").innerText = totalMarket.toFixed(2);
+        window.openModal = function(id) { document.getElementById(id).classList.add("active"); }
+        window.closeModal = function(id) { document.getElementById(id).classList.remove("active"); }
+        window.showToast = function(msg) {
+            let t = document.getElementById("toast");
+            t.innerText = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2000);
         }
+
+        // Tab Switching
+        document.getElementById("tab1Btn").addEventListener("click", () => switchTab(1));
+        document.getElementById("tab2Btn").addEventListener("click", () => switchTab(2));
+        document.getElementById("tab3Btn").addEventListener("click", () => switchTab(3));
+
+        function switchTab(t) {
+            [1,2,3].forEach(i => {
+                document.getElementById(`tab${i}Btn`).classList.remove("active");
+                document.getElementById(`tab${i}`).classList.remove("active");
+            });
+            document.getElementById(`tab${t}Btn`).classList.add("active");
+            document.getElementById(`tab${t}`).classList.add("active");
+        }
+
+        // Pin Check
+        document.getElementById("lockBtn").addEventListener("click", () => {
+            if(IS_LOCKED) {
+                openModal("pinModal");
+            } else {
+                IS_LOCKED = true;
+                lockUI();
+                showToast("লক করা হয়েছে।");
+            }
+        });
+
+        window.checkPin = function() {
+            let pin = document.getElementById("pinInput").value;
+            if(pin === CORRECT_PIN) {
+                IS_LOCKED = false;
+                document.getElementById("pinInput").value = "";
+                closeModal("pinModal");
+                lockUI();
+                showToast("আনলক করা হয়েছে।");
+            } else {
+                showToast("ভুল পিন!");
+            }
+        }
+
+        function lockUI() {
+            let elems = document.querySelectorAll(".admin-section");
+            elems.forEach(el => IS_LOCKED ? el.classList.remove("active") : el.classList.add("active"));
+            document.getElementById("lockBtn").innerText = IS_LOCKED ? "আনলক করুন" : "লক করুন";
+            document.getElementById("lockMessage").style.display = IS_LOCKED ? "flex" : "none";
+        }
+
+        // Calculations
+        function calculate() {
+            let totalCost = 0;
+            APP_DATA.market.forEach(m => totalCost += Number(m.amount));
+
+            let totalMeals = 0;
+            Object.values(APP_DATA.members).forEach(m => {
+                let mSum = Object.values(m.meals).reduce((a, b) => a + Number(b), 0);
+                m.totalMeals = mSum;
+                totalMeals += mSum;
+            });
+
+            let rate = totalMeals > 0 ? (totalCost / totalMeals).toFixed(2) : "0.00";
+
+            document.getElementById("showTotalCost").innerText = `৳${totalCost}`;
+            document.getElementById("showTotalMeals").innerText = totalMeals;
+            document.getElementById("showMealRate").innerText = `৳${rate}`;
+            document.getElementById("showMembersCount").innerText = Object.keys(APP_DATA.members).length;
+
+            renderTables(rate);
+        }
+
+        function renderTables(rate) {
+            // Market table
+            let mT = document.getElementById("marketList");
+            mT.innerHTML = "";
+            APP_DATA.market.forEach((m, idx) => {
+                let tr = document.createElement("tr");
+                tr.innerHTML = `<td>${m.note}</td><td>৳${m.amount}</td><td>${IS_LOCKED ? '' : `<button onclick='deleteMarket(${idx})' style='border:none;background:none;color:var(--red)'>✕</button>`}</td>`;
+                mT.appendChild(tr);
+            });
+
+            // Member table
+            let memT = document.getElementById("memberList");
+            memT.innerHTML = "";
+            Object.keys(APP_DATA.members).forEach(key => {
+                let m = APP_DATA.members[key];
+                let today = new Date().toISOString().slice(0, 10);
+                let isPresent = m.meals[today] == 1;
+
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${m.name}</td>
+                    <td>${m.totalMeals}</td>
+                    <td>৳${(m.totalMeals * rate).toFixed(0)}</td>
+                    <td>${IS_LOCKED ? (isPresent ? '✅' : '❌') : `<button onclick='toggleMeal("${key}")' class='p-btn ${isPresent ? "one" : "zero"}'>${isPresent ? "উপস্থিত" : "অনুপস্থিত"}</button>`}</td>
+                `;
+                memT.appendChild(tr);
+            });
+        }
+
+        // Actions
+        window.addMarket = function() {
+            if(IS_LOCKED) return;
+            let note = document.getElementById("marketNote").value;
+            let amount = document.getElementById("marketAmount").value;
+            if(!note || !amount) return;
+
+            APP_DATA.market.push({ note, amount: Number(amount) });
+            saveToFire();
+            document.getElementById("marketNote").value = "";
+            document.getElementById("marketAmount").value = "";
+        }
+
+        window.deleteMarket = function(idx) {
+            APP_DATA.market.splice(idx, 1);
+            saveToFire();
+        }
+
+        window.addMember = function() {
+            if(IS_LOCKED) return;
+            let name = document.getElementById("newMemberName").value;
+            if(!name) return;
+
+            let id = "m_" + Date.now();
+            APP_DATA.members[id] = { name, meals: {} };
+            saveToFire();
+            document.getElementById("newMemberName").value = "";
+        }
+
+        window.toggleMeal = function(key) {
+            let today = new Date().toISOString().slice(0, 10);
+            if(APP_DATA.members[key].meals[today] == 1) {
+                APP_DATA.members[key].meals[today] = 0;
+            } else {
+                APP_DATA.members[key].meals[today] = 1;
+            }
+            saveToFire();
+        }
+
+        window.backupData = function() {
+            let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(APP_DATA));
+            let downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", "mess_backup.json");
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            closeModal('backupModal');
+        }
+
+        window.restoreData = function(input) {
+            let file = input.files[0];
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                APP_DATA = JSON.parse(e.target.result);
+                saveToFire();
+                closeModal('backupModal');
+            };
+            reader.readAsText(file);
+        }
+
+        // Firebase Sync
+        async function saveToFire() {
+            await setDoc(doc(db, "mess_data", "current_month"), APP_DATA);
+        }
+
+        onSnapshot(doc(db, "mess_data", "current_month"), (doc) => {
+            if (doc.exists()) {
+                APP_DATA = doc.data();
+            }
+            calculate();
+        });
+
     </script>
 </body>
 </html>
