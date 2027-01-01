@@ -23,32 +23,37 @@
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.4; padding-bottom: 20px; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.4; padding-bottom: 25px; }
         
-        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--green); color: #fff; margin-bottom: 12px; }
+        .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: var(--green); color: #fff; }
         .top-bar h1 { font-size: 16px; font-weight: 600; }
-        .pin-btn { background: var(--green-dark); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 4px 10px; border-radius: 4px; font-size: 12px; }
+        .pin-btn { background: var(--green-dark); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 12px; border-radius: 4px; font-size: 12px; }
         
-        .card { background: var(--card); border-radius: 6px; padding: 12px 14px; margin: 0 12px 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-        .card-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--green-dark); display: flex; align-items: center; gap: 6px; }
+        .card { background: var(--card); border-radius: 6px; padding: 14px; margin: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+        .card-header { font-size: 15px; font-weight: 600; margin-bottom: 12px; color: var(--green-dark); }
         
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-        .stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 4px; padding: 8px; }
-        .stat-label { font-size: 11px; color: #64748b; margin-bottom: 4px; }
-        .stat-value { font-size: 18px; font-weight: bold; color: var(--green); }
-        
-        .tabs { display: flex; gap: 8px; margin: 0 12px 12px; }
-        .tabs button { flex: 1; padding: 10px; border: none; border-radius: 6px; background: #e2e8f0; color: #475569; font-weight: 500; font-size: 13px; }
+        .tabs { display: flex; gap: 8px; margin: 12px; }
+        .tabs button { flex: 1; padding: 10px; border: none; border-radius: 6px; background: #e2e8f0; color: #475569; font-weight: 500; font-size: 13px; cursor: pointer; }
         .tabs button.active { background: var(--green); color: #fff; }
 
-        table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
         th { background: #f8fafc; color: #475569; text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; font-weight: 500; }
         td { padding: 8px; border-bottom: 1px solid #f1f5f9; }
         
         .input-group { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
         input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; outline: none; }
         input:focus { border-color: var(--green); }
-        button.action-btn { width: 100%; padding: 12px; background: var(--green); color: #fff; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; }
+        
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-green-light { background: #d1fae5; color: var(--green-dark); }
+        .btn-red { background: #fee2e2; color: var(--red); }
+        .btn-ghost { background: #e2e8f0; color: #475569; }
+
+        .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap: 6px; align-items: center; margin-bottom: 8px; }
+        .item-row input { padding: 8px; }
+        
+        .total-banner { background: var(--amber-bg); border: 1px solid var(--amber); padding: 12px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-weight: bold; }
         
         .admin-section { display: none; }
         .admin-section.active { display: block; }
@@ -60,11 +65,8 @@
         .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 10px 20px; border-radius: 4px; display: none; z-index: 200; }
         .toast.show { display: block; }
 
-        .p-btn { border: 1px solid var(--border); padding: 4px 8px; background: #fff; border-radius: 4px; font-size: 12px; }
-        .p-btn.one { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
-        .p-btn.zero { background: var(--red-bg); color: var(--red); border-color: var(--red); }
-        
-        .admin-lock-bar { background: var(--amber-bg); border: 1px solid var(--amber); padding: 8px 12px; margin: 0 12px 12px; border-radius: 6px; font-size: 12px; color: var(--amber); display: flex; align-items: center; justify-content: space-between; }
+        .admin-mode-banner { background: #dcfce7; border: 1px solid #86efac; padding: 10px 14px; margin: 12px 12px 0; border-radius: 6px; font-size: 13px; color: #166534; display: none; }
+        .admin-mode-banner.active { display: block; }
     </style>
 </head>
 <body>
@@ -74,98 +76,119 @@
         <button id="lockBtn" class="pin-btn">লক করুন</button>
     </div>
 
-    <div id="lockMessage" class="admin-lock-bar" style="display:none;">
-        <span>ভিউ মোড চালু। পরিবর্তন করতে উপরে লক পিন বাটনে ক্লিক করুন।</span>
+    <div id="adminBanner" class="admin-mode-banner">
+        ✓ অ্যাডমিন মোড চালু (এডিট চালু)। পরিবর্তন করতে উপরে লক পিন বাটনে ক্লিক করুন।
+        <div style="display:flex; gap:8px; margin-top:8px;">
+            <button class="btn btn-green-light" onclick="openModal('backupModal')">ডেটা ব্যাকআপ (JSON)</button>
+            <button class="btn btn-green-light" onclick="triggerRestore()">ডেটা রিস্টোর</button>
+        </div>
+        <div style="margin-top:8px;"><button class="btn btn-ghost" onclick="changePinModal()">পাসওয়ার্ড / পিন পরিবর্তন</button></div>
     </div>
 
     <div class="tabs">
-        <button id="tab1Btn" class="active">সারসংক্ষেপ</button>
-        <button id="tab2Btn">বাজার হিসাব</button>
-        <button id="tab3Btn">হাজিরা ও মিল</button>
+        <button id="tab1Btn" class="active">সারাংশ ও মিল রেট</button>
+        <button id="tab2Btn">বাজার হিসাব (৩০ দিন)</button>
+        <button id="tab3Btn">মেস হাজিরা ও মিল</button>
     </div>
 
-    <!-- TAB 1: Dashboard -->
+    <!-- TAB 1: Summary -->
     <div id="tab1" class="card">
-        <div class="card-title">পরিসংখ্যান</div>
-        <div class="grid-2">
-            <div class="stat-box">
-                <div class="stat-label">মাসিক বাজার খরচ</div>
-                <div class="stat-value" id="showTotalCost">৳০</div>
+        <div class="card-header">মাসিক সারাংশ</div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+            <div style="background:#f8fafc; padding:10px; border-radius:6px;">
+                <div style="font-size:12px; color:#64748b;">মোট বাজার খরচ</div>
+                <div style="font-size:20px; font-weight:bold; color:var(--green);" id="sumTotalCost">৳০</div>
             </div>
-            <div class="stat-box">
-                <div class="stat-label">মোট মিল সংখ্যা</div>
-                <div class="stat-value" id="showTotalMeals">০</div>
+            <div style="background:#f8fafc; padding:10px; border-radius:6px;">
+                <div style="font-size:12px; color:#64748b;">মোট মিল সংখ্যা</div>
+                <div style="font-size:20px; font-weight:bold; color:var(--green);" id="sumTotalMeals">০</div>
             </div>
-            <div class="stat-box">
-                <div class="stat-label">মিল রেট (গড়)</div>
-                <div class="stat-value" id="showMealRate">৳০.০০</div>
+            <div style="background:#f8fafc; padding:10px; border-radius:6px;">
+                <div style="font-size:12px; color:#64748b;">মিল রেট (গড়)</div>
+                <div style="font-size:20px; font-weight:bold; color:var(--green);" id="sumMealRate">৳০.০০</div>
             </div>
-            <div class="stat-box">
-                <div class="stat-label">সদস্য সংখ্যা</div>
-                <div class="stat-value" id="showMembersCount">০</div>
+            <div style="background:#f8fafc; padding:10px; border-radius:6px;">
+                <div style="font-size:12px; color:#64748b;">মোট সদস্য</div>
+                <div style="font-size:20px; font-weight:bold; color:var(--green);" id="sumMembers">০</div>
             </div>
         </div>
     </div>
 
-    <!-- TAB 2: Market -->
+    <!-- TAB 2: Daily Market Ledger -->
     <div id="tab2" class="card admin-section active">
-        <div class="card-title">নতুন বাজার খরচ যোগ করুন</div>
+        <div class="card-header">দৈনিক ও ৩০ দিনের বাজার হিসাব</div>
+        
         <div class="input-group">
-            <input type="text" id="marketNote" placeholder="বাজারের বিবরণ বা তারিখ">
-            <input type="number" id="marketAmount" placeholder="টাকা">
-            <button class="action-btn" onclick="addMarket()">বাজার যোগ করুন</button>
+            <label style="font-size:12px; color:#64748b;">তারিখ</label>
+            <input type="date" id="marketDate">
+            <label style="font-size:12px; color:#64748b;">মাস ও বছর</label>
+            <input type="month" id="marketMonth">
+            <label style="font-size:12px; color:#64748b;">নাম / বাজারের বিবরণ</label>
+            <input type="text" id="marketNote" placeholder="ঐচ্ছিক">
         </div>
-        <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
-        <div class="card-title">বাজার খরচের তালিকা</div>
-        <table id="marketTable">
-            <thead>
-                <tr>
-                    <th>বিবরণ ও তারিখ</th>
-                    <th>টাকা</th>
-                    <th style="width: 50px;"></th>
-                </tr>
-            </thead>
-            <tbody id="marketList"></tbody>
-        </table>
+
+        <div style="margin-top:16px;">
+            <div style="font-size:12px; color:#64748b; margin-bottom:8px; display:grid; grid-template-columns: 2fr 1fr 1fr 1fr 40px; gap:6px;">
+                <span>পণ্যের নাম</span><span>পরিমাণ</span><span>একক দাম (টাকা)</span><span>মোট দাম</span><span></span>
+            </div>
+            <div id="itemRowsContainer">
+                <div class="item-row">
+                    <input type="text" class="i-name" placeholder="পণ্যের নাম">
+                    <input type="number" class="i-qty" placeholder="পরিমাণ" oninput="calculateRow(this)">
+                    <input type="number" class="i-price" placeholder="দাম" oninput="calculateRow(this)">
+                    <input type="number" class="i-total" placeholder="মোট দাম" readonly>
+                    <button class="btn btn-red" onclick="removeItemRow(this)">✕</button>
+                </div>
+            </div>
+            
+            <button class="btn btn-green-light" style="width:100%; margin-top:8px;" onclick="addItemRow()">+ পণ্য যোগ করুন</button>
+            <button class="btn btn-green" style="width:100%; margin-top:8px;" onclick="saveDailyMarket()">✓ এই দিনের হিসাব সেভ করুন</button>
+            <button class="btn btn-ghost" style="width:100%; margin-top:8px;" onclick="clearDailyForm()">টি খালি ঘর করুন</button>
+        </div>
+
+        <div class="total-banner">
+            <span>নির্বাচিত দিনের মোট বাজার খরচ</span>
+            <span id="dailyTotalDisplay" style="color:var(--green); font-size:20px;">৳০</span>
+        </div>
+
+        <hr style="margin:20px 0; border:none; border-top:1px solid #e2e8f0;">
+
+        <h3>৩০ দিনের হিসাব (মাসিক রিপোর্ট)</h3>
+        <button class="btn btn-red" style="margin-top:8px;" onclick="clearAllMarket()">সব ইতিহাস মুছুন</button>
+
+        <div id="monthlyReportList" style="margin-top:12px;"></div>
     </div>
 
-    <!-- TAB 3: Meals -->
+    <!-- TAB 3: Meals & Attendance -->
     <div id="tab3" class="card admin-section">
-        <div class="admin-section" id="adminMemberAdd">
-            <div class="card-title">নতুন সদস্য যুক্ত করুন</div>
+        <div class="admin-section" id="memberAdminSec">
             <div class="input-group">
-                <input type="text" id="newMemberName" placeholder="সদস্যের নাম">
-                <button class="action-btn" onclick="addMember()">সদস্য যোগ করুন</button>
+                <input type="text" id="newMemberName" placeholder="নতুন সদস্যের নাম...">
+                <button class="btn btn-green" onclick="addMember()">+ নতুন সদস্য যোগ করুন</button>
             </div>
-            <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
+            <hr style="margin:16px 0; border:none; border-top:1px solid #e2e8f0;">
         </div>
-        
-        <div class="card-title">বর্তমান মাসের মিল হিসাব</div>
-        <table id="memberTable">
+
+        <h3>মেস হাজিরা ও মিল</h3>
+        <table id="attendanceTable">
             <thead>
                 <tr>
-                    <th>সদস্য</th>
-                    <th>মোট মিল</th>
-                    <th>আনুমানিক খরচ</th>
-                    <th style="width: 80px;">হাজিরা</th>
+                    <th>ক্রমিক</th>
+                    <th>সদস্যের নাম</th>
+                    <th>আজকের মিল</th>
                 </tr>
             </thead>
-            <tbody id="memberList"></tbody>
+            <tbody id="attendanceList"></tbody>
         </table>
-
-        <div style="margin-top: 16px;">
-            <button class="p-btn" onclick="openModal('backupModal')">ডেটা ব্যাকআপ (JSON)</button>
-        </div>
     </div>
 
     <!-- PIN Modal -->
     <div id="pinModal" class="modal">
         <div class="modal-content">
-            <h3>পাসওয়ার্ড / পিন লিখুন</h3>
-            <p style="font-size: 12px; color: #64748b; margin-bottom: 12px;">ডিফল্ট পিন: ১২৩৪</p>
-            <div class="input-group">
-                <input type="password" id="pinInput" placeholder="পিন কোড">
-                <button class="action-btn" onclick="checkPin()">আনলক করুন</button>
+            <h3 id="modalTitle">পাসওয়ার্ড / পিন যাচাই</h3>
+            <div class="input-group" style="margin-top:16px;">
+                <input type="password" id="pinInput" placeholder="পিন কোড দিন">
+                <button class="btn btn-green" onclick="verifyPin()">নিশ্চিত করুন</button>
             </div>
         </div>
     </div>
@@ -174,15 +197,14 @@
     <div id="backupModal" class="modal">
         <div class="modal-content">
             <h3>ডেটা ব্যাকআপ ও রিস্টোর</h3>
-            <button class="action-btn" onclick="backupData()" style="margin-bottom: 8px;">JSON ফাইল ডাউনলোড</button>
-            <input type="file" id="restoreFile" onchange="restoreData(this)" accept=".json">
-            <button class="action-btn" onclick="closeModal('backupModal')" style="background:#64748b; margin-top:8px;">বন্ধ করুন</button>
+            <button class="btn btn-green" style="width:100%; margin: 12px 0 8px;" onclick="backupData()">JSON ফাইল ডাউনলোড</button>
+            <input type="file" id="restoreFile" accept=".json" onchange="restoreData(this)" style="display:none;">
+            <button class="btn btn-ghost" style="width:100%;" onclick="closeModal('backupModal')">বন্ধ করুন</button>
         </div>
     </div>
 
     <div id="toast" class="toast"></div>
 
-    <!-- Firebase SDK Setup -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -200,180 +222,281 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        let APP_DATA = {
-            members: {},
-            market: []
-        };
-        let IS_LOCKED = false;
-        let CORRECT_PIN = localStorage.getItem("MESS_PIN") || "1234";
+        let APP_DATA = { members: {}, market: [], pin: "1234" };
+        let IS_LOCKED = true;
+        let PIN_MODE = "UNLOCK"; // UNLOCK, CHANGE
 
-        window.openModal = function(id) { document.getElementById(id).classList.add("active"); }
-        window.closeModal = function(id) { document.getElementById(id).classList.remove("active"); }
-        window.showToast = function(msg) {
-            let t = document.getElementById("toast");
-            t.innerText = msg;
-            t.classList.add("show");
-            setTimeout(() => t.classList.remove("show"), 2000);
-        }
+        // UI Setup
+        document.getElementById("marketDate").value = new Date().toISOString().slice(0, 10);
+        document.getElementById("marketMonth").value = new Date().toISOString().slice(0, 7);
 
         // Tab Switching
-        document.getElementById("tab1Btn").addEventListener("click", () => switchTab(1));
-        document.getElementById("tab2Btn").addEventListener("click", () => switchTab(2));
-        document.getElementById("tab3Btn").addEventListener("click", () => switchTab(3));
-
-        function switchTab(t) {
-            [1,2,3].forEach(i => {
-                document.getElementById(`tab${i}Btn`).classList.remove("active");
-                document.getElementById(`tab${i}`).classList.remove("active");
+        [1,2,3].forEach(i => {
+            document.getElementById(`tab${i}Btn`).addEventListener("click", () => {
+                [1,2,3].forEach(j => {
+                    document.getElementById(`tab${j}Btn`).classList.remove("active");
+                    document.getElementById(`tab${j}`).classList.remove("active");
+                });
+                document.getElementById(`tab${i}Btn`).classList.add("active");
+                document.getElementById(`tab${i}`).classList.add("active");
             });
-            document.getElementById(`tab${t}Btn`).classList.add("active");
-            document.getElementById(`tab${t}`).classList.add("active");
+        });
+
+        // Pin Modal
+        window.openModal = function(id) { document.getElementById(id).classList.add("active"); }
+        window.closeModal = function(id) { document.getElementById(id).classList.remove("active"); }
+        window.changePinModal = function() {
+            PIN_MODE = "CHANGE";
+            document.getElementById("modalTitle").innerText = "নতুন পিন সেট করুন";
+            openModal("pinModal");
         }
 
-        // Pin Check
+        window.verifyPin = function() {
+            let inputPin = document.getElementById("pinInput").value;
+            if(!inputPin) return;
+
+            if(PIN_MODE === "UNLOCK") {
+                if(inputPin === APP_DATA.pin) {
+                    IS_LOCKED = false;
+                    document.getElementById("pinInput").value = "";
+                    closeModal("pinModal");
+                    lockUI();
+                    showToast("অ্যাডমিন মোড অন হয়েছে");
+                } else {
+                    showToast("ভুল পিন");
+                }
+            } else if(PIN_MODE === "CHANGE") {
+                APP_DATA.pin = inputPin;
+                saveToFire();
+                document.getElementById("pinInput").value = "";
+                closeModal("pinModal");
+                showToast("পিন পরিবর্তন করা হয়েছে");
+            }
+        }
+
         document.getElementById("lockBtn").addEventListener("click", () => {
             if(IS_LOCKED) {
+                PIN_MODE = "UNLOCK";
+                document.getElementById("modalTitle").innerText = "পাসওয়ার্ড / পিন যাচাই";
                 openModal("pinModal");
             } else {
                 IS_LOCKED = true;
                 lockUI();
-                showToast("লক করা হয়েছে।");
+                showToast("লক করা হয়েছে");
             }
         });
-
-        window.checkPin = function() {
-            let pin = document.getElementById("pinInput").value;
-            if(pin === CORRECT_PIN) {
-                IS_LOCKED = false;
-                document.getElementById("pinInput").value = "";
-                closeModal("pinModal");
-                lockUI();
-                showToast("আনলক করা হয়েছে।");
-            } else {
-                showToast("ভুল পিন!");
-            }
-        }
 
         function lockUI() {
             let elems = document.querySelectorAll(".admin-section");
             elems.forEach(el => IS_LOCKED ? el.classList.remove("active") : el.classList.add("active"));
-            document.getElementById("lockBtn").innerText = IS_LOCKED ? "আনলক করুন" : "লক করুন";
-            document.getElementById("lockMessage").style.display = IS_LOCKED ? "flex" : "none";
+            document.getElementById("adminBanner").classList.toggle("active", !IS_LOCKED);
+            document.getElementById("lockBtn").innerText = IS_LOCKED ? "লক করুন" : "আনলকড";
         }
 
-        // Calculations
-        function calculate() {
-            let totalCost = 0;
-            APP_DATA.market.forEach(m => totalCost += Number(m.amount));
-
-            let totalMeals = 0;
-            Object.values(APP_DATA.members).forEach(m => {
-                let mSum = Object.values(m.meals).reduce((a, b) => a + Number(b), 0);
-                m.totalMeals = mSum;
-                totalMeals += mSum;
-            });
-
-            let rate = totalMeals > 0 ? (totalCost / totalMeals).toFixed(2) : "0.00";
-
-            document.getElementById("showTotalCost").innerText = `৳${totalCost}`;
-            document.getElementById("showTotalMeals").innerText = totalMeals;
-            document.getElementById("showMealRate").innerText = `৳${rate}`;
-            document.getElementById("showMembersCount").innerText = Object.keys(APP_DATA.members).length;
-
-            renderTables(rate);
+        // Row operations
+        window.addItemRow = function() {
+            let container = document.getElementById("itemRowsContainer");
+            let row = document.createElement("div");
+            row.className = "item-row";
+            row.innerHTML = `
+                <input type="text" class="i-name" placeholder="পণ্যের নাম">
+                <input type="number" class="i-qty" placeholder="পরিমাণ" oninput="calculateRow(this)">
+                <input type="number" class="i-price" placeholder="দাম" oninput="calculateRow(this)">
+                <input type="number" class="i-total" placeholder="মোট দাম" readonly>
+                <button class="btn btn-red" onclick="removeItemRow(this)">✕</button>
+            `;
+            container.appendChild(row);
         }
 
-        function renderTables(rate) {
-            // Market table
-            let mT = document.getElementById("marketList");
-            mT.innerHTML = "";
-            APP_DATA.market.forEach((m, idx) => {
-                let tr = document.createElement("tr");
-                tr.innerHTML = `<td>${m.note}</td><td>৳${m.amount}</td><td>${IS_LOCKED ? '' : `<button onclick='deleteMarket(${idx})' style='border:none;background:none;color:var(--red)'>✕</button>`}</td>`;
-                mT.appendChild(tr);
-            });
-
-            // Member table
-            let memT = document.getElementById("memberList");
-            memT.innerHTML = "";
-            Object.keys(APP_DATA.members).forEach(key => {
-                let m = APP_DATA.members[key];
-                let today = new Date().toISOString().slice(0, 10);
-                let isPresent = m.meals[today] == 1;
-
-                let tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td>${m.name}</td>
-                    <td>${m.totalMeals}</td>
-                    <td>৳${(m.totalMeals * rate).toFixed(0)}</td>
-                    <td>${IS_LOCKED ? (isPresent ? '✅' : '❌') : `<button onclick='toggleMeal("${key}")' class='p-btn ${isPresent ? "one" : "zero"}'>${isPresent ? "উপস্থিত" : "অনুপস্থিত"}</button>`}</td>
-                `;
-                memT.appendChild(tr);
-            });
+        window.removeItemRow = function(btn) {
+            btn.parentElement.remove();
+            calculateDailyTotal();
         }
 
-        // Actions
-        window.addMarket = function() {
-            if(IS_LOCKED) return;
-            let note = document.getElementById("marketNote").value;
-            let amount = document.getElementById("marketAmount").value;
-            if(!note || !amount) return;
+        window.calculateRow = function(input) {
+            let row = input.parentElement;
+            let qty = row.querySelector(".i-qty").value || 0;
+            let price = row.querySelector(".i-price").value || 0;
+            row.querySelector(".i-total").value = qty * price;
+            calculateDailyTotal();
+        }
 
-            APP_DATA.market.push({ note, amount: Number(amount) });
-            saveToFire();
+        function calculateDailyTotal() {
+            let total = 0;
+            document.querySelectorAll(".item-row").forEach(row => {
+                total += Number(row.querySelector(".i-total").value || 0);
+            });
+            document.getElementById("dailyTotalDisplay").innerText = `৳${total}`;
+        }
+
+        window.clearDailyForm = function() {
             document.getElementById("marketNote").value = "";
-            document.getElementById("marketAmount").value = "";
+            document.getElementById("itemRowsContainer").innerHTML = `
+                <div class="item-row">
+                    <input type="text" class="i-name" placeholder="পণ্যের নাম">
+                    <input type="number" class="i-qty" placeholder="পরিমাণ" oninput="calculateRow(this)">
+                    <input type="number" class="i-price" placeholder="দাম" oninput="calculateRow(this)">
+                    <input type="number" class="i-total" placeholder="মোট দাম" readonly>
+                    <button class="btn btn-red" onclick="removeItemRow(this)">✕</button>
+                </div>
+            `;
+            calculateDailyTotal();
         }
 
-        window.deleteMarket = function(idx) {
-            APP_DATA.market.splice(idx, 1);
+        window.saveDailyMarket = function() {
+            let date = document.getElementById("marketDate").value;
+            let month = document.getElementById("marketMonth").value;
+            let note = document.getElementById("marketNote").value;
+            
+            let items = [];
+            let total = 0;
+            document.querySelectorAll(".item-row").forEach(row => {
+                let name = row.querySelector(".i-name").value;
+                let qty = Number(row.querySelector(".i-qty").value || 0);
+                let price = Number(row.querySelector(".i-price").value || 0);
+                let itemTotal = qty * price;
+                if(name && itemTotal > 0) {
+                    items.push({ name, qty, price, itemTotal });
+                    total += itemTotal;
+                }
+            });
+
+            if(items.length === 0) {
+                showToast("কমপক্ষে একটি পণ্যের তথ্য দিন");
+                return;
+            }
+
+            // Replace existing date if present
+            APP_DATA.market = APP_DATA.market.filter(m => m.date !== date);
+            APP_DATA.market.push({ date, month, note, items, total });
+
             saveToFire();
+            clearDailyForm();
+            showToast("হিসাব সেভ করা হয়েছে");
         }
 
+        window.clearAllMarket = function() {
+            APP_DATA.market = [];
+            saveToFire();
+            showToast("সব ইতিহাস মুছে ফেলা হয়েছে");
+        }
+
+        // Members
         window.addMember = function() {
-            if(IS_LOCKED) return;
             let name = document.getElementById("newMemberName").value;
             if(!name) return;
-
             let id = "m_" + Date.now();
-            APP_DATA.members[id] = { name, meals: {} };
+            APP_DATA.members[id] = { name: name, meals: {} };
             saveToFire();
             document.getElementById("newMemberName").value = "";
+            showToast("সদস্য যুক্ত হয়েছে");
         }
 
-        window.toggleMeal = function(key) {
+        window.toggleMeal = function(memberId) {
             let today = new Date().toISOString().slice(0, 10);
-            if(APP_DATA.members[key].meals[today] == 1) {
-                APP_DATA.members[key].meals[today] = 0;
+            if(!APP_DATA.members[memberId].meals[today]) {
+                APP_DATA.members[memberId].meals[today] = 1;
             } else {
-                APP_DATA.members[key].meals[today] = 1;
+                delete APP_DATA.members[memberId].meals[today];
             }
             saveToFire();
         }
 
+        // Render UI
+        function render() {
+            // Calculate totals
+            let totalCost = 0;
+            APP_DATA.market.forEach(m => totalCost += m.total);
+
+            let totalMeals = 0;
+            Object.values(APP_DATA.members).forEach(m => {
+                totalMeals += Object.values(m.meals).reduce((a, b) => a + b, 0);
+            });
+
+            let rate = totalMeals > 0 ? (totalCost / totalMeals).toFixed(2) : "0.00";
+
+            document.getElementById("sumTotalCost").innerText = `৳${totalCost}`;
+            document.getElementById("sumTotalMeals").innerText = totalMeals;
+            document.getElementById("sumMealRate").innerText = `৳${rate}`;
+            document.getElementById("sumMembers").innerText = Object.keys(APP_DATA.members).length;
+
+            // Render monthly report
+            let reportContainer = document.getElementById("monthlyReportList");
+            reportContainer.innerHTML = "";
+            APP_DATA.market.sort((a,b) => b.date.localeCompare(a.date)).forEach((m, idx) => {
+                let div = document.createElement("div");
+                div.style.cssText = "background:#f8fafc; padding:10px; margin-bottom:8px; border-radius:6px; display:flex; justify-content:space-between; align-items:center;";
+                div.innerHTML = `
+                    <div>
+                        <div style="font-weight:bold;">${m.date} ${m.note ? `- ${m.note}` : ''}</div>
+                        <div style="font-size:12px; color:#64748b;">আইটেম: ${m.items.length}টি | খরচ: ৳${m.total}</div>
+                    </div>
+                    <div>
+                        ${!IS_LOCKED ? `<button class="btn btn-red" onclick="deleteMarketEntry(${idx})">ডিলিট</button>` : ''}
+                    </div>
+                `;
+                reportContainer.appendChild(div);
+            });
+
+            // Render Attendance
+            let attList = document.getElementById("attendanceList");
+            attList.innerHTML = "";
+            let today = new Date().toISOString().slice(0, 10);
+            let idx = 1;
+
+            Object.keys(APP_DATA.members).forEach(id => {
+                let m = APP_DATA.members[id];
+                let isPresent = !!m.meals[today];
+                let tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>${idx++}</td>
+                    <td>${m.name}</td>
+                    <td>
+                        <button class="btn ${isPresent ? 'btn-green' : 'btn-ghost'}" onclick="toggleMeal('${id}')">
+                            ${isPresent ? 'উপস্থিত (১)' : 'অনুপস্থিত'}
+                        </button>
+                    </td>
+                `;
+                attList.appendChild(tr);
+            });
+        }
+
+        window.deleteMarketEntry = function(idx) {
+            APP_DATA.market.splice(idx, 1);
+            saveToFire();
+            showToast("হিসাব মুছে ফেলা হয়েছে");
+        }
+
+        // Backup & Restore
         window.backupData = function() {
             let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(APP_DATA));
-            let downloadAnchor = document.createElement('a');
-            downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", "mess_backup.json");
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
+            let dl = document.createElement('a');
+            dl.setAttribute("href", dataStr);
+            dl.setAttribute("download", "mess_backup.json");
+            document.body.appendChild(dl);
+            dl.click();
+            dl.remove();
             closeModal('backupModal');
+        }
+
+        window.triggerRestore = function() {
+            document.getElementById("restoreFile").click();
         }
 
         window.restoreData = function(input) {
             let file = input.files[0];
+            if(!file) return;
             let reader = new FileReader();
             reader.onload = function(e) {
                 APP_DATA = JSON.parse(e.target.result);
                 saveToFire();
                 closeModal('backupModal');
+                showToast("ডেটা রিস্টোর হয়েছে");
             };
             reader.readAsText(file);
         }
 
-        // Firebase Sync
+        // Firebase
         async function saveToFire() {
             await setDoc(doc(db, "mess_data", "current_month"), APP_DATA);
         }
@@ -382,9 +505,15 @@
             if (doc.exists()) {
                 APP_DATA = doc.data();
             }
-            calculate();
+            render();
         });
 
+        window.showToast = function(msg) {
+            let t = document.getElementById("toast");
+            t.innerText = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 2000);
+        }
     </script>
 </body>
 </html>
